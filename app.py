@@ -24,6 +24,274 @@ def fmt_huf_short(val):
 
 # --- ADATBÁZIS ---
 ERAS_DATA = {
+       "Kánaán és Szodoma (Kr. e. 1900 körül – Ábrahám kora)": {
+        "description": "A középső bronzkor társadalmi-gazdasági viszonyai Kánaánban és a Jordán-síkság városállamaiban (Szodoma és Gomorra) – a félnomád nagycsaládi klán és a városi elit összehasonlítása.",
+        "currency": "sékel",
+        "ppp_rate": 180000,
+        "subsistence_annual": 18,
+        "total_population": 300000,
+        "map_center": {"lat": 31.65, "lon": 35.30},
+        "map_zoom": 7.8,
+        "locations": [
+            {
+                "name": "Hebron (Mamré tölgyese)",
+                "lat": 31.5326,
+                "lon": 35.0998,
+                "tier": "Top 1% (Félnomád törzsfő – Ábrahám)",
+                "size": 32,
+                "desc": "Ábrahám fő táborhelye. Itt vásárolta meg 400 sékel ezüstért a makpélai barlangot. Több ezer fős állatállományával és 318 fegyveres szolgájával a térség egyik legerősebb hatalmi tényezője volt."
+            },
+            {
+                "name": "Szodoma (Jordán-síkság / Holt-tenger déli része)",
+                "lat": 31.1200,
+                "lon": 35.4200,
+                "tier": "Top 1–10% (Városi elit & Lót háztartása)",
+                "size": 30,
+                "desc": "Vízben bővelkedő, rendkívül gazdag kereskedőváros ('mint az Úr kertje' – 1Móz 13,10). Lót itt telepedett le, és a városkapuban ülő előkelő bírák/vezetők közé emelkedett (1Móz 19,1)."
+            },
+            {
+                "name": "Gomorra (Jordán-síkság)",
+                "lat": 31.2500,
+                "lon": 35.4800,
+                "tier": "Top 1–10% (Kereskedő városállam)",
+                "size": 25,
+                "desc": "Szodoma szövetséges testvérvárosa (királya Birsá), amely a Holt-tenger környéki só-, bitumenszurok- és balzsamkereskedelemből gazdagodott meg."
+            },
+            {
+                "name": "Sálem / Jeruzsálem (Melkisédek)",
+                "lat": 31.7767,
+                "lon": 35.2345,
+                "tier": "Top 1% (Pap-királyi udvar)",
+                "size": 24,
+                "desc": "Megerősített hegyvidéki városállam, ahol Melkisédek király és pap uralkodott; Ábrahám itt adott tizedet a zsákmányból (1Móz 14,18–20)."
+            },
+            {
+                "name": "Beér-Seba (Negev pereme)",
+                "lat": 31.2518,
+                "lon": 34.7913,
+                "tier": "Top 1% & Pásztorklánok",
+                "size": 22,
+                "desc": "Fontos kút- és legelőövezet a sivatag határán, ahol Ábrahám és Abimelek gerári király szövetséget kötött a vízkészletek használatáról (1Móz 21,25–32)."
+            }
+        ],
+        "characters": [
+            {
+                "name": "Ábrahám és Sára (és háza népe)",
+                "tier": "Top 1%",
+                "job": "Félnomád nagycsaládi törzsfő ('fejedelem közöttünk' – 1Móz 23,6)",
+                "household_size": "1 000 – 1 200 fő",
+                "household_avg": 1100,
+                "denarii_year": 8500,
+                "wealth_denarii": "80 000+ sékel",
+                "wealth_desc": "Több ezer juh, marha, szamár, teve, nagy mennyiségű ezüst és arany (1Móz 13,2), valamint 318 házában született fegyveres szolga és családjaik.",
+                "scripture": "1Mózes 13,2; 14,14; 23,6; 24,35"
+            },
+            {
+                "name": "Bera, Szodoma királya (és udvara)",
+                "tier": "Top 1%",
+                "job": "Városállami uralkodó (Szodoma)",
+                "household_size": "80–150 fő",
+                "household_avg": 110,
+                "denarii_year": 6000,
+                "wealth_denarii": "50 000 sékel",
+                "wealth_desc": "Városi palota, kincstár, adó- és vámbevételek, a bitumenbányák és a kereskedelmi útvonalak feletti ellenőrzés.",
+                "scripture": "1Mózes 14,2; 14,17–24"
+            },
+            {
+                "name": "Melkisédek (Sálem királya)",
+                "tier": "Top 1%",
+                "job": "Városállami király és a Magasságos Isten papja",
+                "household_size": "50–100 fő",
+                "household_avg": 75,
+                "denarii_year": 4500,
+                "wealth_denarii": "35 000 sékel",
+                "wealth_desc": "Sálem erődített városa, királyi birtokok, raktárak (kenyérrel és borral vendégelte meg Ábrahám seregét) és tizedbevételek.",
+                "scripture": "1Mózes 14,18–20"
+            },
+            {
+                "name": "Efron, a hettita (Hebron)",
+                "tier": "Top 2–10%",
+                "job": "Városi előkelő és nagybirtokos (Hebron)",
+                "household_size": "20–35 fő",
+                "household_avg": 28,
+                "denarii_year": 1200,
+                "wealth_denarii": "12 000 sékel",
+                "wealth_desc": "Több mező, olajfaliget és sziklasír Makpélában; egyetlen eladásból 400 sékel ezüstöt (mai PPP-n ~72 M Ft) kapott készpénzben.",
+                "scripture": "1Mózes 23,8–16"
+            },
+            {
+                "name": "Lót és családja (Szodoma)",
+                "tier": "Top 2–10%",
+                "job": "Jómódú nagyállattartó, később szodomai városi elöljáró",
+                "household_size": "15–30 fő",
+                "household_avg": 22,
+                "denarii_year": 1100,
+                "wealth_denarii": "9 500 sékel",
+                "wealth_desc": "Kezdetben hatalmas juh- és marhanyájak és sátrak (1Móz 13,5), később saját kőház Szodomában; a városkapuban ülő bírák egyike volt (1Móz 19,1). Szodoma pusztulásakor mindenét elveszítette.",
+                "scripture": "1Mózes 13,5–12; 19,1–3; 19,30"
+            },
+            {
+                "name": "Eliézer (Ábrahám damaszkuszi intézője)",
+                "tier": "Top 2–10%",
+                "job": "Főintéző / vagyonkezelő (Ábrahám háznépének feje)",
+                "household_size": "6–10 fő",
+                "household_avg": 8,
+                "denarii_year": 450,
+                "wealth_denarii": "2 500 sékel",
+                "wealth_desc": "Bár jogilag szolga volt, ő kezelte Ábrahám teljes vagyonát; egyetlen útra 10 megrakott tevét és arany ékszereket vitt magával.",
+                "scripture": "1Mózes 15,2; 24,2–10"
+            },
+            {
+                "name": "Szodomai városi polgár / kézműves",
+                "tier": "6–9. decilis",
+                "job": "Önálló városi kézműves, kereskedő vagy szőlősgazda",
+                "household_size": "5–7 fő",
+                "household_avg": 6,
+                "denarii_year": 60,
+                "wealth_denarii": "350 sékel",
+                "wealth_desc": "Városi vályog- vagy kőház, műhely, kisebb szőlő- vagy datolyakert a termékeny Jordán-völgyben.",
+                "scripture": "1Mózes 13,10; Ezékiel 16,49"
+            },
+            {
+                "name": "Ábrahám fegyveres pásztora (318 fő egyike)",
+                "tier": "6–9. decilis",
+                "job": "Házban született pásztor és fegyveres kísérő",
+                "household_size": "4–6 fő",
+                "household_avg": 5,
+                "denarii_year": 45,
+                "wealth_denarii": "150 sékel",
+                "wealth_desc": "Saját sátor, teljes ellátás (hús, tej, gabona), fegyverzet és a klán teljes védelme – sokkal biztonságosabb élet, mint a szegény városi szabadoké.",
+                "scripture": "1Mózes 14,14; 17,27"
+            },
+            {
+                "name": "Kánaáni béres / napszámos pásztor",
+                "tier": "3–5. decilis",
+                "job": "Szerződéses pásztor vagy aratómunkás",
+                "household_size": "4–6 fő",
+                "household_avg": 5,
+                "denarii_year": 18,
+                "wealth_denarii": "30 sékel",
+                "wealth_desc": "Nincs saját földje vagy nyája; évi ~10–18 sékel ezüst vagy természetbeni bér, egyetlen köpeny és bot.",
+                "scripture": "1Mózes 30,28–33"
+            },
+            {
+                "name": "Hágár és Ismáel (kiűzetésük után a pusztában)",
+                "tier": "1. decilis",
+                "job": "Magára maradt egykori szolgálólány és gyermeke",
+                "household_size": "2 fő",
+                "household_avg": 2,
+                "denarii_year": 8,
+                "wealth_denarii": "2 sékel",
+                "wealth_desc": "Csak egy kenyér és egy tömlő víz (1Móz 21,14) – a védett nagycsaládi klánból kikerülve az azonnali éhenhalás szélére kerültek, amíg Ismáel vadásszá nem vált.",
+                "scripture": "1Mózes 21,14–20"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 1% (Városállami királyok & Félnomád törzsfők)",
+                "short": "Top 1%",
+                "share_pct": 1.0,
+                "income_share_pct": 38.0,
+                "household_size": "80–1 200 fő",
+                "head_count": "1 fő (pátriárka / király)",
+                "family_count": "5–25 fő (feleségek, gyermekek)",
+                "servants_count": "75–1 100+ fő (fegyveres pásztorok, szolgák)",
+                "intra_household_dist": "A törzsfő (Ábrahám) vagy király (Bera) kezében van a teljes nyáj- és ezüstvagyon; de a félnomád klánban a 318 fegyveres szolga és családjaik is védelmet és bőséges élelmet kapnak, míg a városállamokban az adók a királyi palotába folynak.",
+                "denarii_min": 4000,
+                "denarii_max": 12000,
+                "denarii_avg": 7000,
+                "roles": "Félnomád nagycsaládi törzsfők (Ábrahám), városállami királyok (Szodoma, Gomorra, Sálem, Gerár királyai).",
+                "wealth_notes": "Több ezer juh és marha, karavánnyi tevék és szamarak, mérlegen mért ezüst- és aranykészletek, erődített városok vagy legelőterületek.",
+                "living_standard": "Fejedelmi hatalom és bőség (mai PPP-n havi 60–180 millió Ft háztartási érték); saját haderővel (318 fő) rendelkeztek."
+            },
+            {
+                "tier": "Top 2–10% (Városi előkelők, nagybirtokosok, főintézők)",
+                "short": "Top 2–10%",
+                "share_pct": 9.0,
+                "income_share_pct": 27.0,
+                "household_size": "15–35 fő",
+                "head_count": "1 fő",
+                "family_count": "5–10 fő",
+                "servants_count": "10–25 fő",
+                "intra_household_dist": "A családfő irányítja a birtokot és a kereskedelmet; a szűk család kőházban, kényelemben él; a házi szolgák és pásztorok kosztot és szállást kapnak.",
+                "denarii_min": 350,
+                "denarii_max": 2000,
+                "denarii_avg": 900,
+                "roles": "Városi bírák és vének (Lót Szodomában), földbirtokos nemesek (Efron, a hettita), nagykereskedők, főintézők (Eliézer).",
+                "wealth_notes": "Többszintes városi kőházak (1Móz 19,2–3), szántóföldek, olajfaligetek, több száz fős nyájak és ezüsttartalék.",
+                "living_standard": "Jómódú elit (mai PPP-n havi 5–30 millió Ft); Szodomában a bőség és a gondtalan jólét jellemezte őket (Ezékiel 16,49)."
+            },
+            {
+                "tier": "6–9. decilis (Városi polgárok & Klánon belüli pásztorok)",
+                "short": "6–9. decilis",
+                "share_pct": 40.0,
+                "income_share_pct": 22.0,
+                "household_size": "4–7 fő",
+                "head_count": "1 fő",
+                "family_count": "3–6 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincsenek saját szolgáik; a városi kézművesek önálló műhelyben dolgoznak, míg a nagy klánokhoz tartozó pásztorcsaládok a pátriárka védelme és ellátása alatt élnek.",
+                "denarii_min": 35,
+                "denarii_max": 120,
+                "denarii_avg": 65,
+                "roles": "Szodomai kézművesek, szőlő- és datolyatermesztők, valamint az olyan nagy klánok fegyveres pásztorai, mint Ábrahám 318 szolgája.",
+                "wealth_notes": "Egyszerű városi ház vagy sátor, szerszámok, néhány kecske/juh; a klán tagjainál a közösségi védőháló pótolta a magántulajdont.",
+                "living_standard": "Stabil megélhetés (mai PPP-n havi 525 ezer – 1,8 millió Ft); a termékeny Jordán-völgyben és Ábrahám táborában nem volt éhezés."
+            },
+            {
+                "tier": "3–5. decilis (Szabad béresek, kisparasztok, földművesek)",
+                "short": "3–5. decilis",
+                "share_pct": 30.0,
+                "income_share_pct": 9.0,
+                "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincsenek szolgák; az egész család (beleértve a gyermekeket is) a földeken vagy a nyájak mellett dolgozik a napi betevőért.",
+                "denarii_min": 16,
+                "denarii_max": 34,
+                "denarii_avg": 24,
+                "roles": "Független kánaáni kisparasztok, szerződéses béres pásztorok, idénymunkások.",
+                "wealth_notes": "Kicsi vályogház, alapvető agyagedények és szerszámok; tartalékuk alig volt, egy aszályos év (mint 1Móz 12,10) azonnal menekülésre kényszerítette őket.",
+                "living_standard": "Létminimum körüli megélhetés (mai PPP-n havi 240–510 ezer Ft 5 főre); kiszolgáltatottak az időjárásnak és a városállamok háborúinak."
+            },
+            {
+                "tier": "2. decilis (Eladósodott szegények, elszegényedett özvegyek)",
+                "short": "2. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 3.0,
+                "household_size": "2–4 fő",
+                "head_count": "1 fő",
+                "family_count": "1–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Csonka családok vagy adósságba süllyedt kis háztartások; nincs védőhálójuk.",
+                "denarii_min": 9,
+                "denarii_max": 15,
+                "denarii_avg": 12,
+                "roles": "Alkalmi munkások, hadifogságból visszatért kisemmizettek, elszegényedett városi özvegyek.",
+                "wealth_notes": "Gyakorlatilag nulla vagyon; gyakran adósrabszolgaságba kényszerültek a városi elitnél.",
+                "living_standard": "Állandó éhezés közeli állapot (mai PPP-n havi 135–225 ezer Ft); Szodomában a gazdag elit nem segítette őket (Ezékiel 16,49)."
+            },
+            {
+                "tier": "1. decilis – Alsó 10% (Kitaszítottak, magányos koldusok)",
+                "short": "1. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 1.0,
+                "household_size": "1–2 fő",
+                "head_count": "1 fő",
+                "family_count": "0–1 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Klánon és városi védelmen kívül rekedt egyének; a bronzkori városállamokban még nem létezett a későbbi zsinagógai szegénygondozás.",
+                "denarii_min": 3,
+                "denarii_max": 8,
+                "denarii_avg": 5,
+                "roles": "Klánból kiűzött személyek (mint Hágár és Ismáel a pusztában), magukra maradt betegek, vakok, háborús menekültek.",
+                "wealth_notes": "Egyetlen köpeny és vizes tömlő; a törzsi/családi közösségen kívül az életben maradás esélye minimális volt.",
+                "living_standard": "Közvetlen életveszély (mai PPP-n havi 45–120 ezer Ft); Ezékiel próféta szerint Szodoma fő bűne éppen az volt, hogy a bőség közepette sem támogatta a szegényt és a nyomorultat."
+            }
+        ]
+    },
+
     "Palesztina (Kr. u. 30 körül – Jézus kora)": {
         "description": "Júdea és Galilea társadalmi-gazdasági rétegződése a római uralom és a templomi adórendszer idején (Friesen–Longenecker modell alapján).",
         "currency": "dénár",
@@ -434,10 +702,11 @@ era = ERAS_DATA[selected_era_name]
 ppp_rate = st.sidebar.number_input(
     f"1 {era['currency']} mai vásárlóereje (Ft):",
     min_value=1000,
-    max_value=50000,
+    max_value=500000,
     value=era["ppp_rate"],
-    step=500
+    step=1000
 )
+
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("🧮 Hova tartozna egy mai jövedelem?")
