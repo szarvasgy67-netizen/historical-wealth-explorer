@@ -228,13 +228,17 @@ with tab2:
 with tab3:
     st.subheader("Hol éltek a különböző társadalmi rétegek?")
     loc_df = pd.DataFrame(era["locations"])
-    fig_map = px.scatter_mapbox(
+    fig_map = px.scatter_map(
         loc_df, lat="lat", lon="lon", hover_name="name",
         hover_data={"tier": True, "desc": True, "lat": False, "lon": False, "size": False},
         color="tier", size="size", size_max=28,
         zoom=era["map_zoom"], center=era["map_center"],
-        mapbox_style="open-street-map", height=500
+        map_style="open-street-map", height=500
     )
+    st.plotly_chart(fig_map, use_container_width=True)
+    for _, loc in loc_df.iterrows():
+        st.markdown(f"**📍 {loc['name']} ({loc['tier']}):** {loc['desc']}")
+
     st.plotly_chart(fig_map, use_container_width=True)
     for _, loc in loc_df.iterrows():
         st.markdown(f"**📍 {loc['name']} ({loc['tier']}):** {loc['desc']}")
