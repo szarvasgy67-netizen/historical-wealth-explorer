@@ -112,6 +112,15 @@ ERAS_DATA = {
                 "scripture": "János 3,1; János 19,39"
             },
             {
+                "name": "Filémon (és háztartása – Kolossé)",
+                "tier": "Top 2–10%",
+                "job": "Gazdag kis-ázsiai földbirtokos / vállalkozó",
+                "denarii_year": 20000,
+                "wealth_denarii": "180 000 dénár",
+                "wealth_desc": "Nagy városi ház (ahol a gyülekezet is elfért), több rabszolga (köztük Onézimosz), vendégszobák.",
+                "scripture": "Filemon 1–2; 16; 22"
+            },
+            {
                 "name": "Zakeus",
                 "tier": "Top 2–10%",
                 "job": "Jerikói fővámszedő",
@@ -119,6 +128,15 @@ ERAS_DATA = {
                 "wealth_denarii": "120 000 dénár",
                 "wealth_desc": "Többszintes városi kőház, jelentős készpénz- és ingóságvagyon (már a fele is hatalmas összeg volt).",
                 "scripture": "Lukács 19,1–10"
+            },
+            {
+                "name": "Lídia (Thiatira / Filippi)",
+                "tier": "Top 2–10%",
+                "job": "Bíborárus luxuskereskedő, háztartásfő",
+                "denarii_year": 12000,
+                "wealth_denarii": "95 000 dénár",
+                "wealth_desc": "Tágas filippi ház, amely az egész missziós csapatot (Pál, Silás, Timóteus, Lukács) befogadta; saját szolgák és üzleti tőke.",
+                "scripture": "ApCsel 16,14–15; 40"
             },
             {
                 "name": "Jóhanna (Khúza felesége)",
@@ -139,58 +157,85 @@ ERAS_DATA = {
                 "scripture": "ApCsel 10,1–4"
             },
             {
-                "name": "Zebedeus (Jakab és János apja)",
+                "name": "Zebedeus családja (Jakab és János apostolok)",
                 "tier": "Top 2–10%",
-                "job": "Halászvállalkozó (Kapernaum)",
+                "job": "Halászvállalkozó család (Kapernaum)",
                 "denarii_year": 2200,
                 "wealth_denarii": "18 000 dénár",
-                "wealth_desc": "Több halászhajó, hálók, saját kőház, alkalmazott napszámosok, jeruzsálemi kapcsolatok.",
+                "wealth_desc": "Több halászhajó, hálók, saját kőház, alkalmazott napszámosok; Jánosnak jeruzsálemi főpapi kapcsolatai is voltak.",
                 "scripture": "Márk 1,19–20; János 18,15"
             },
             {
-                "name": "Máté (Lévi)",
+                "name": "Aquila és Priscilla (Róma / Korinthus / Efézus)",
+                "tier": "6–9. decilis",
+                "job": "Önálló sátorkészítő / bőrműves házaspár",
+                "denarii_year": 950,
+                "wealth_denarii": "8 500 dénár",
+                "wealth_desc": "Saját kézműves műhely több városban, utazási tőke, házi gyülekezet befogadására alkalmas lakás (a 9. decilis teteje).",
+                "scripture": "ApCsel 18,1–3; Róma 16,3–5"
+            },
+            {
+                "name": "Máté (Lévi) családja",
                 "tier": "6–9. decilis",
                 "job": "Helyi vámszedő (Kapernaum)",
                 "denarii_year": 620,
                 "wealth_denarii": "4 000 dénár",
-                "wealth_desc": "Saját ház, amelyben nagyobb vendégséget tudott rendezni; biztos készpénzbevétel.",
+                "wealth_desc": "Saját tágasabb ház, amelyben nagyobb vendégséget tudott rendezni; biztos készpénzbevétel.",
                 "scripture": "Lukács 5,27–29"
             },
             {
-                "name": "Lázár, Márta és Mária",
+                "name": "Lázár, Márta és Mária családja",
                 "tier": "6–9. decilis",
-                "job": "Kisbirtokos gazdálkodó család (Betánia)",
+                "job": "Kisbirtokos gazdálkodó testvérek (Betánia)",
                 "denarii_year": 600,
                 "wealth_denarii": "5 500 dénár",
-                "wealth_desc": "Tágas kőház vendégszobával, kisebb földterület, saját családi sziklasír, drága nárdusolaj.",
+                "wealth_desc": "Kőház vendégszobával, kisebb földterület, saját családi sziklasír, 300 dénár értékű drága nárdusolaj.",
                 "scripture": "Lukács 10,38; János 11–12"
             },
             {
-                "name": "József és Jézus",
+                "name": "Jézus családja (József, Mária, Jakab, Júdás)",
                 "tier": "6–9. decilis",
-                "job": "Önálló ács / építőmester (tektón, Názáret)",
+                "job": "Önálló ács / építőmester család (Názáret)",
                 "denarii_year": 450,
                 "wealth_denarii": "2 500 dénár",
-                "wealth_desc": "Egyszerű családi ház, ácsműhely és szerszámok; stabil megélhetés, szerény megtakarítás.",
-                "scripture": "Márk 6,3; Máté 13,55"
+                "wealth_desc": "Egyszerű falusi kőház, ácsműhely és szerszámok; 6-7 fős nagycsalád (Jézus + 4 fiú- és legalább 2 lánytestvér) tisztes, puritán megélhetése.",
+                "scripture": "Márk 6,3; Máté 13,55–56; Lukács 2,24"
             },
             {
-                "name": "Péter és András",
+                "name": "Péter és András családja",
                 "tier": "6–9. decilis",
-                "job": "Önálló halászok (Kapernaum)",
+                "job": "Önálló halászcsalád (Betsaida / Kapernaum)",
                 "denarii_year": 420,
                 "wealth_denarii": "2 800 dénár",
-                "wealth_desc": "Családi lakóház Kapernaumban, saját halászbárka és hálók (alkalmazottak nélkül).",
-                "scripture": "Márk 1,16–29"
+                "wealth_desc": "Többgenerációs családi ház Kapernaumban (Péter felesége és anyósa is ott élt), saját bárka és hálók napszámosok nélkül.",
+                "scripture": "Márk 1,16–30; 1Korinthus 9,5"
             },
             {
-                "name": "Zakariás és Erzsébet",
+                "name": "Fülöp és Natánael (Bertalan) családjai",
+                "tier": "6–9. decilis",
+                "job": "Galileai kisbirtokosok / halászok (Betsaida, Kána)",
+                "denarii_year": 400,
+                "wealth_denarii": "2 400 dénár",
+                "wealth_desc": "Saját falusi lakóház és kisebb gyümölcsös / fügefás udvar (János 1,48), önellátó családi gazdaság.",
+                "scripture": "János 1,44–49; János 21,2"
+            },
+            {
+                "name": "Zakariás és Erzsébet családja",
                 "tier": "3–5. decilis",
                 "job": "Vidéki pap és felesége (Júdea hegyvidéke)",
                 "denarii_year": 260,
                 "wealth_denarii": "1 500 dénár",
-                "wealth_desc": "Egyszerű falusi lakóház, a papi szolgálat idejére járó természetbeni részesedés.",
+                "wealth_desc": "Egyszerű falusi lakóház, évi kétszer egyhetes jeruzsálemi papi szolgálatból származó természetbeni részesedés.",
                 "scripture": "Lukács 1,5–23"
+            },
+            {
+                "name": "Simon, a zelóta és Júdás Iskariótes családjai",
+                "tier": "3–5. decilis",
+                "job": "Kisebb júdeai/galileai kézműves vagy bérlő családok",
+                "denarii_year": 240,
+                "wealth_denarii": "900 dénár",
+                "wealth_desc": "Szerény vidéki háztartás; Júdás írni-olvasni tudott és kezelte a közös erszényt, de nem volt nagybirtoka.",
+                "scripture": "Lukács 6,15; János 12,4–6"
             },
             {
                 "name": "Szőlőmunkás napszámosok",
@@ -229,6 +274,7 @@ ERAS_DATA = {
                 "scripture": "Márk 10,46–52; János 5,5"
             }
         ],
+
         "tiers": [
             {
                 "tier": "Top 1% (Uralkodói és főpapi elit)",
