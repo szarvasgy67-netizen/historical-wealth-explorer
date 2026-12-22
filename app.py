@@ -68,6 +68,10 @@ ERAS_DATA = {
                 "share_pct": 1.0,
                 "income_share_pct": 35.0,
                 "household_size": "15–50+ fő",
+                "head_count": "1 fő",
+                "family_count": "5–8 fő",
+                "servants_count": "10–40+ fő",
+                "intra_household_dist": "A családfő (pater familias) rendelkezik a teljes vagyonnal; a szűk család luxusban él; a 10–40+ szolga, rabszolga és testőr ellátása fejenként évi 50–80 dénár értékű kosztot és kvártélyt jelent, így a hatalmas fennmaradó összeg teljes egészében az elit családé.",
                 "denarii_min": 50000,
                 "denarii_max": 500000,
                 "denarii_avg": 150000,
@@ -81,6 +85,10 @@ ERAS_DATA = {
                 "share_pct": 9.0,
                 "income_share_pct": 28.0,
                 "household_size": "7–12 fő",
+                "head_count": "1 fő",
+                "family_count": "4–7 fő",
+                "servants_count": "2–4 fő",
+                "intra_household_dist": "A családfő irányítja a vállalkozást és a közös kasszát; a családtagok kényelmesen élnek; a 2–4 házi rabszolga vagy állandó cseléd kosztot, szállást és egyszerű ruházatot kap.",
                 "denarii_min": 1000,
                 "denarii_max": 25000,
                 "denarii_avg": 6000,
@@ -94,6 +102,10 @@ ERAS_DATA = {
                 "share_pct": 40.0,
                 "income_share_pct": 23.0,
                 "household_size": "5–7 fő",
+                "head_count": "1 fő",
+                "family_count": "4–6 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincsenek állandó házi szolgák (legfeljebb aratáskor 1 idény-napszámos); minden családtag együtt dolgozik a műhelyben vagy a földön, a bevétel közös megélhetésre megy.",
                 "denarii_min": 300,
                 "denarii_max": 650,
                 "denarii_avg": 450,
@@ -107,6 +119,10 @@ ERAS_DATA = {
                 "share_pct": 30.0,
                 "income_share_pct": 10.0,
                 "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincsenek szolgák; a gyerekek már 6–8 éves kortól besegítenek a munkába, és minden fillér az alapvető élelemre és a földbérleti díjra megy el.",
                 "denarii_min": 180,
                 "denarii_max": 290,
                 "denarii_avg": 235,
@@ -120,6 +136,10 @@ ERAS_DATA = {
                 "share_pct": 10.0,
                 "income_share_pct": 3.0,
                 "household_size": "2–4 fő",
+                "head_count": "1 fő (gyakran özvegy)",
+                "family_count": "1–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Csonka vagy nagyon szűk családok; nincs eltartó vagy teljesen bizonytalan a napi kereset, nincs belső tartalék.",
                 "denarii_min": 110,
                 "denarii_max": 170,
                 "denarii_avg": 140,
@@ -133,6 +153,10 @@ ERAS_DATA = {
                 "share_pct": 10.0,
                 "income_share_pct": 1.0,
                 "household_size": "1–3 fő",
+                "head_count": "1 fő (vagy árva)",
+                "family_count": "0–2 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Gyakran teljesen egyedülálló koldusok vagy magukra maradt betegek, akiket a közösség alamizsnája tart el; nincs megosztható családi vagyon.",
                 "denarii_min": 40,
                 "denarii_max": 100,
                 "denarii_avg": 70,
@@ -177,6 +201,10 @@ for t in era["tiers"]:
         "Jövedelem részesedés (%)": t["income_share_pct"],
         "Becsült létszám (fő)": pop_count,
         "Háztartás mérete": t["household_size"],
+        "Családfő": t["head_count"],
+        "Szűk családtagok": t["family_count"],
+        "Házi szolgák / rabszolgák": t["servants_count"],
+        "Házon belüli eloszlás": t["intra_household_dist"],
         f"Éves nettó ({era['currency']})": f"{t['denarii_min']:,} – {t['denarii_max']:,}".replace(",", " "),
         "Mai PPP éves (M Ft)": f"{huf_annual_min/1e6:.2f} – {huf_annual_max/1e6:.2f} M Ft",
         "Mai PPP havi átlag (Ft)": int(huf_monthly_avg),
@@ -280,15 +308,22 @@ with tab4:
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Népességarány", f"{tier_row['Népesség (%)']}%", f"~{tier_row['Becsült létszám (fő)']:,} fő".replace(",", " "))
-    c2.metric("Háztartás mérete", tier_row["Háztartás mérete"])
-    c3.metric(f"Éves nettó ({era['currency']})", tier_row[f"Éves nettó ({era['currency']})"])
-    c4.metric("Mai PPP havi átlag", f"{tier_row['Mai PPP havi átlag (Ft)']:,} Ft/hó".replace(",", " "))
+    c2.metric("Teljes háztartás mérete", tier_row["Háztartás mérete"])
+    c3.metric(f"Éves háztartási nettó ({era['currency']})", tier_row[f"Éves nettó ({era['currency']})"])
+    c4.metric("Mai PPP havi háztartási átlag", f"{tier_row['Mai PPP havi átlag (Ft)']:,} Ft/hó".replace(",", " "))
+
+    st.markdown("#### 🏠 A háztartás belső szerkezete (Oikosz / Familia)")
+    hc1, hc2, hc3 = st.columns(3)
+    hc1.metric("1. Családfő (pater familias)", tier_row["Családfő"])
+    hc2.metric("2. Szűk családtagok", tier_row["Szűk családtagok"])
+    hc3.metric("3. Házi szolgák / rabszolgák", tier_row["Házi szolgák / rabszolgák"])
+    st.caption(f"💰 **Jövedelemelosztás a házon belül:** {tier_row['Házon belüli eloszlás']}")
 
     st.info(f"**Tipikus foglalkozások / státusz:** {tier_row['Tipikus szereplők']}")
     st.warning(f"**Vagyoni helyzet:** {tier_row['Vagyoni helyzet']}")
     st.success(f"**Megélhetési színvonal mai szemmel:** {tier_row['Életszínvonal']}")
 
     st.dataframe(
-        df[["Társadalmi sáv", "Népesség (%)", "Háztartás mérete", f"Éves nettó ({era['currency']})", "Mai PPP éves (M Ft)", "Mai PPP havi átlag (Ft)"]],
+        df[["Társadalmi sáv", "Népesség (%)", "Háztartás mérete", "Családfő", "Szűk családtagok", "Házi szolgák / rabszolgák", f"Éves nettó ({era['currency']})", "Mai PPP éves (M Ft)", "Mai PPP havi átlag (Ft)"]],
         use_container_width=True, hide_index=True
     )
