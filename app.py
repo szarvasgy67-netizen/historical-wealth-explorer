@@ -20,16 +20,46 @@ ERAS_DATA = {
         "map_center": {"lat": 32.15, "lon": 35.25},
         "map_zoom": 7.5,
         "locations": [
-            {"name": "Jeruzsálem (Júdea)", "lat": 31.7767, "lon": 35.2345, "tier": "Top 1% központ & Koldusok", "size": 35,
-             "desc": "A főpapi arisztokrácia (Annás, Kajafás) palotái és a Templom gazdasági központja. Ugyanakkor a zarándokok alamizsnája miatt itt gyűlt össze a legtöbb koldus és beteg (pl. Betesda-tó)."},
-            {"name": "Tiberias (Galilea)", "lat": 32.7922, "lon": 35.5312, "tier": "Top 1% (Udvari elit)", "size": 25,
-             "desc": "Heródes Antipász székhelye. Római mintára épült luxusváros, az adóbevételek és a földbirtokos elit központja."},
-            {"name": "Kapernaum (Galilea)", "lat": 32.8803, "lon": 35.5753, "tier": "Top 2–10% & Halászok (6–9. decilis)", "size": 20,
-             "desc": "Fontos kereskedelmi és vámszedő állomás (Máté). Itt éltek a vállalkozó halászok (Zebedeus család) és a kisbirtokos halászok (Péter, András)."},
-            {"name": "Názáret (Galilea)", "lat": 32.7019, "lon": 35.3035, "tier": "6–9. decilis (Kisparasztok, kézművesek)", "size": 15,
-             "desc": "Pár száz fős falusias település. Önellátó földművesek és kézművesek (ácsok – József és Jézus) otthona, közvetlen közel a gazdag Szepphórisz építkezéseihez."},
-            {"name": "Jerikó (Júdea)", "lat": 31.8595, "lon": 35.4444, "tier": "Top 2–10% & Út menti koldusok", "size": 18,
-             "desc": "Gazdag oázisváros és kereskedelmi csomópont, a fővámszedők (Zakeus) központja, valamint a jeruzsálemi zarándokút koldusainak (Bartimeus) gyűjtőhelye."}
+            {
+                "name": "Jeruzsálem (Júdea)",
+                "lat": 31.7767,
+                "lon": 35.2345,
+                "tier": "Top 1% központ & Koldusok",
+                "size": 35,
+                "desc": "A főpapi arisztokrácia (Annás, Kajafás) palotái és a Templom gazdasági központja. Ugyanakkor a zarándokok alamizsnája miatt itt gyűlt össze a legtöbb koldus és beteg (pl. Betesda-tó)."
+            },
+            {
+                "name": "Tiberias (Galilea)",
+                "lat": 32.7922,
+                "lon": 35.5312,
+                "tier": "Top 1% (Udvari elit)",
+                "size": 25,
+                "desc": "Heródes Antipász székhelye. Római mintára épült luxusváros, az adóbevételek és a földbirtokos elit központja."
+            },
+            {
+                "name": "Kapernaum (Galilea)",
+                "lat": 32.8803,
+                "lon": 35.5753,
+                "tier": "Top 2–10% & Halászok (6–9. decilis)",
+                "size": 20,
+                "desc": "Fontos kereskedelmi és vámszedő állomás (Máté). Itt éltek a vállalkozó halászok (Zebedeus család) és a kisbirtokos halászok (Péter, András)."
+            },
+            {
+                "name": "Názáret (Galilea)",
+                "lat": 32.7019,
+                "lon": 35.3035,
+                "tier": "6–9. decilis (Kisparasztok, kézművesek)",
+                "size": 15,
+                "desc": "Pár száz fős falusias település. Önellátó földművesek és kézművesek (ácsok – József és Jézus) otthona, közvetlen közel a gazdag Szepphórisz építkezéseihez."
+            },
+            {
+                "name": "Jerikó (Júdea)",
+                "lat": 31.8595,
+                "lon": 35.4444,
+                "tier": "Top 2–10% & Út menti koldusok",
+                "size": 18,
+                "desc": "Gazdag oázisváros és kereskedelmi csomópont, a fővámszedők (Zakeus) központja, valamint a jeruzsálemi zarándokút koldusainak (Bartimeus) gyűjtőhelye."
+            }
         ],
         "tiers": [
             {
@@ -121,7 +151,10 @@ era = ERAS_DATA[selected_era_name]
 
 ppp_rate = st.sidebar.number_input(
     f"1 {era['currency']} mai vásárlóereje (Ft):",
-    min_value=1000, max_value=50000, value=era["ppp_rate"], step=500
+    min_value=1000,
+    max_value=50000,
+    value=era["ppp_rate"],
+    step=500
 )
 
 st.sidebar.markdown("---")
@@ -176,7 +209,6 @@ with tab1:
 
     with c_left:
         st.subheader("Lorenz-görbe: A vagyoni koncentráció")
-        # Alulról felfelé halmozott adatok a Lorenz-görbéhez
         df_sorted = df.iloc[::-1].copy()
         cum_pop = [0] + df_sorted["Népesség (%)"].cumsum().tolist()
         cum_inc = [0] + df_sorted["Jövedelem részesedés (%)"].cumsum().tolist()
@@ -197,9 +229,7 @@ with tab1:
             yaxis_title="Összjövedelemből való részesedés (%)",
             height=450
         )
-              st.plotly_chart(fig_tree, use_container_width=True, key="treemap_chart")
-
-
+        st.plotly_chart(fig_lorenz, use_container_width=True, key="lorenz_chart")
         st.caption("Minél jobban behajlik a piros görbe a szaggatott vonal alá, annál nagyobb a szakadék a szegények és az elit között.")
 
     with c_right:
@@ -220,8 +250,6 @@ with tab1:
         fig_tree.update_layout(height=410)
         st.plotly_chart(fig_tree, use_container_width=True, key="treemap_chart")
 
-
-
 with tab2:
     st.subheader("A társadalom piramisa (Tölcsérdiagram)")
     fig_funnel = px.funnel(
@@ -229,7 +257,7 @@ with tab2:
         color="Rövid név"
     )
     fig_funnel.update_layout(showlegend=False, height=450)
-    st.plotly_chart(fig_funnel, use_container_width=True)
+    st.plotly_chart(fig_funnel, use_container_width=True, key="funnel_chart")
 
 with tab3:
     st.subheader("Hol éltek a különböző társadalmi rétegek?")
@@ -241,11 +269,7 @@ with tab3:
         zoom=era["map_zoom"], center=era["map_center"],
         map_style="open-street-map", height=500
     )
-    st.plotly_chart(fig_map, use_container_width=True)
-    for _, loc in loc_df.iterrows():
-        st.markdown(f"**📍 {loc['name']} ({loc['tier']}):** {loc['desc']}")
-
-    st.plotly_chart(fig_map, use_container_width=True)
+    st.plotly_chart(fig_map, use_container_width=True, key="map_chart")
     for _, loc in loc_df.iterrows():
         st.markdown(f"**📍 {loc['name']} ({loc['tier']}):** {loc['desc']}")
 
@@ -268,4 +292,3 @@ with tab4:
         df[["Társadalmi sáv", "Népesség (%)", "Háztartás mérete", f"Éves nettó ({era['currency']})", "Mai PPP éves (M Ft)", "Mai PPP havi átlag (Ft)"]],
         use_container_width=True, hide_index=True
     )
-
