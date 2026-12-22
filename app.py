@@ -249,21 +249,22 @@ ERAS_DATA = {
             {
                 "name": "A naini özvegyasszony",
                 "tier": "2. decilis",
-                "job": "Egyedülálló özvegy (Nain)",
-                "denarii_year": 130,
-                "wealth_denarii": "400 dénár",
-                "wealth_desc": "Csak egy kis lakóház és alapvető használati tárgyak; egyetlen fia keresetére szorult.",
+                "job": "Özvegyasszony (fia halála előtt napszámos háztartás)",
+                "denarii_year": 160,
+                "wealth_denarii": "350 dénár",
+                "wealth_desc": "Csak egy kis lakóház és alapvető használati tárgyak; egyetlen fia keresetéből éltek, akinek halála a teljes nincstelenséget jelentette volna.",
                 "scripture": "Lukács 7,11–15"
             },
             {
                 "name": "A templomi szegény özvegy",
-                "tier": "2. decilis",
-                "job": "Nincstelen özvegy (Jeruzsálem)",
-                "denarii_year": 115,
-                "wealth_denarii": "10 dénár",
-                "wealth_desc": "Két fillér (lepta = 1/64 dénár) készpénz, néhány ruhadarab; közösségi támogatásra szorult.",
-                "scripture": "Márk 12,41–44"
+                "tier": "1. decilis",
+                "job": "Nincstelen, egyedülálló özvegy (Jeruzsálem)",
+                "denarii_year": 30,
+                "wealth_denarii": "0,03 dénár (2 lepta)",
+                "wealth_desc": "Semmilyen vagyona nem volt; a két fillér (1/32 dénár) az aznapi teljes megélhetése volt, szinte kizárólag a templomi/zsinagógai alamizsnából élt.",
+                "scripture": "Márk 12,41–44; Lukács 21,1–4"
             },
+
             {
                 "name": "Bartimeus (és a betesdai beteg)",
                 "tier": "1. decilis",
