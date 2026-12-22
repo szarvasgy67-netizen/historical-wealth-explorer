@@ -210,12 +210,16 @@ with tab1:
         )
         val_col = "Becsült létszám (fő)" if "létszám" in treemap_mode else "Jövedelem részesedés (%)"
         fig_tree = px.treemap(
-            df, path=["Rövid név"], values=val_col,
+            df,
+            path=["Rövid név"],
+            values=val_col,
             color="Mai PPP havi átlag (Ft)",
             color_continuous_scale="RdYlBu_r"
         )
         fig_tree.update_layout(height=410)
-        st.plotly_chart(fig_tree, use_container_width=True)
+        st.plotly_chart(fig_tree, use_container_width=True, key="treemap_chart")
+
+
 
 with tab2:
     st.subheader("A társadalom piramisa (Tölcsérdiagram)")
