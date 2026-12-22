@@ -9,6 +9,19 @@ st.set_page_config(
     layout="wide"
 )
 
+def fmt_num(val):
+    """Ezres tagolás szóközzel (pl. 1 200 000)."""
+    return f"{int(round(val)):,}".replace(",", " ")
+
+def fmt_huf_short(val):
+    """Olvasható magyar rövidítés millióra és milliárdra (pl. 1,35 Mrd Ft)."""
+    if val >= 1_000_000_000:
+        return f"{val / 1_000_000_000:.2f} Mrd Ft".replace(".", ",")
+    elif val >= 1_000_000:
+        return f"{val / 1_000_000:.1f} M Ft".replace(".", ",")
+    else:
+        return f"{fmt_num(val)} Ft"
+
 # --- ADATBÁZIS ---
 ERAS_DATA = {
     "Palesztina (Kr. u. 30 körül – Jézus kora)": {
@@ -61,7 +74,7 @@ ERAS_DATA = {
                 "desc": "Gazdag oázisváros és kereskedelmi csomópont, a fővámszedők (Zakeus) központja, valamint a jeruzsálemi zarándokút koldusainak (Bartimeus) gyűjtőhelye."
             }
         ],
-               "characters": [
+        "characters": [
             {
                 "name": "Heródes Antipász",
                 "tier": "Top 1%",
@@ -72,22 +85,31 @@ ERAS_DATA = {
                 "scripture": "Márk 6,14–29; Lukács 23,7"
             },
             {
-                "name": "Annás és Kajafás",
+                "name": "Kajafás főpap (és háztartása)",
                 "tier": "Top 1%",
-                "job": "Főpapok (szadduceus arisztokrácia)",
-                "denarii_year": 250000,
-                "wealth_denarii": "2 500 000 dénár",
-                "wealth_desc": "Jeruzsálemi paloták, birtokok, a templomi pénzváltás és áldozati kereskedelem haszna.",
-                "scripture": "János 18,13–24; ApCsel 4,6"
+                "job": "Hivatalban lévő főpap (a Szanhedrin elnöke)",
+                "denarii_year": 120000,
+                "wealth_denarii": "1 000 000 dénár",
+                "wealth_desc": "Jeruzsálemi főpapi palota a Felsővárosban, vidéki földbirtokok, a templomi áldozati rendszerből származó részesedés.",
+                "scripture": "Máté 26,3; János 18,13–24"
             },
             {
-                "name": "Arimátiai József és Nikodémus",
+                "name": "Arimátiai József",
                 "tier": "Top 1%",
-                "job": "A Nagytanács (Szanhedrin) tagjai, nagybirtokosok",
-                "denarii_year": 80000,
-                "wealth_denarii": "800 000 dénár",
-                "wealth_desc": "Jeruzsálemi előkelő rezidenciák, saját sziklasír és kert; 32 kg drága kenet megvásárlása.",
-                "scripture": "Máté 27,57–60; János 19,39"
+                "job": "A Nagytanács (Szanhedrin) tagja, nagybirtokos",
+                "denarii_year": 85000,
+                "wealth_denarii": "850 000 dénár",
+                "wealth_desc": "Jeruzsálemi előkelő rezidencia, saját sziklába vájt új sírbolt és kert közvetlenül a városfal mellett.",
+                "scripture": "Máté 27,57–60; Márk 15,43"
+            },
+            {
+                "name": "Nikodémus",
+                "tier": "Top 1%",
+                "job": "Farizeus vezető, a Nagytanács (Szanhedrin) tagja",
+                "denarii_year": 75000,
+                "wealth_denarii": "750 000 dénár",
+                "wealth_desc": "Előkelő jeruzsálemi háztartás, földbirtokok; egyetlen alkalommal 100 font (~32 kg) méregdrága mirhát és aloét vásárolt.",
+                "scripture": "János 3,1; János 19,39"
             },
             {
                 "name": "Zakeus",
@@ -95,8 +117,17 @@ ERAS_DATA = {
                 "job": "Jerikói fővámszedő",
                 "denarii_year": 15000,
                 "wealth_denarii": "120 000 dénár",
-                "wealth_desc": "Többszintes városi kőház, jelentős készpénz- és ingóságvagyon (a fele is óriási összeg volt).",
+                "wealth_desc": "Többszintes városi kőház, jelentős készpénz- és ingóságvagyon (már a fele is hatalmas összeg volt).",
                 "scripture": "Lukács 19,1–10"
+            },
+            {
+                "name": "Jóhanna (Khúza felesége)",
+                "tier": "Top 2–10%",
+                "job": "Heródes vagyonkezelőjének felesége",
+                "denarii_year": 8000,
+                "wealth_denarii": "60 000 dénár",
+                "wealth_desc": "Saját rendelkezésű pénz- és ékszervagyon, amelyből Jézus szolgálatát finanszírozta.",
+                "scripture": "Lukács 8,3"
             },
             {
                 "name": "Kornéliusz",
@@ -104,7 +135,7 @@ ERAS_DATA = {
                 "job": "Római százados (centurio) Cezáreában",
                 "denarii_year": 4500,
                 "wealth_denarii": "35 000 dénár",
-                "wealth_desc": "Tiszti zsold, szolgák és katonák, megtakarítások, rendszeres nagy összegű adományok.",
+                "wealth_desc": "Tiszti zsold, házi szolgák és katonák, megtakarítások, rendszeres nagy összegű adományok.",
                 "scripture": "ApCsel 10,1–4"
             },
             {
@@ -117,13 +148,13 @@ ERAS_DATA = {
                 "scripture": "Márk 1,19–20; János 18,15"
             },
             {
-                "name": "Jóhanna (Khúza felesége)",
-                "tier": "Top 2–10%",
-                "job": "Heródes vagyonkezelőjének felesége",
-                "denarii_year": 8000,
-                "wealth_denarii": "60 000 dénár",
-                "wealth_desc": "Saját rendelkezésű pénz- és ékszervagyon, amelyből Jézus szolgálatát finanszírozta.",
-                "scripture": "Lukács 8,3"
+                "name": "Máté (Lévi)",
+                "tier": "6–9. decilis",
+                "job": "Helyi vámszedő (Kapernaum)",
+                "denarii_year": 620,
+                "wealth_denarii": "4 000 dénár",
+                "wealth_desc": "Saját ház, amelyben nagyobb vendégséget tudott rendezni; biztos készpénzbevétel.",
+                "scripture": "Lukács 5,27–29"
             },
             {
                 "name": "Lázár, Márta és Mária",
@@ -151,15 +182,6 @@ ERAS_DATA = {
                 "wealth_denarii": "2 800 dénár",
                 "wealth_desc": "Családi lakóház Kapernaumban, saját halászbárka és hálók (alkalmazottak nélkül).",
                 "scripture": "Márk 1,16–29"
-            },
-            {
-                "name": "Máté (Lévi)",
-                "tier": "6–9. decilis",
-                "job": "Helyi vámszedő (Kapernaum)",
-                "denarii_year": 620,
-                "wealth_denarii": "4 000 dénár",
-                "wealth_desc": "Saját ház, amelyben nagyobb vendégséget tudott rendezni; biztos készpénzbevétel.",
-                "scripture": "Lukács 5,27–29"
             },
             {
                 "name": "Zakariás és Erzsébet",
@@ -207,7 +229,6 @@ ERAS_DATA = {
                 "scripture": "Márk 10,46–52; János 5,5"
             }
         ],
-
         "tiers": [
             {
                 "tier": "Top 1% (Uralkodói és főpapi elit)",
@@ -332,7 +353,7 @@ st.sidebar.markdown("---")
 st.sidebar.subheader("🧮 Hova tartozna egy mai jövedelem?")
 test_monthly_huf = st.sidebar.slider("Tesztelt havi nettó bevétel (Ft):", 40000, 5000000, 400000, 20000)
 test_annual_denarii = (test_monthly_huf * 12) / ppp_rate
-st.sidebar.info(f"Ez évi **{test_annual_denarii:,.0f} {era['currency']}** vásárlóerejének felel meg.")
+st.sidebar.info(f"Ez évi **{fmt_num(test_annual_denarii)} {era['currency']}** vásárlóerejének felel meg.")
 
 # --- ADATOK ELŐKÉSZÍTÉSE ---
 rows = []
@@ -352,8 +373,8 @@ for t in era["tiers"]:
         "Szűk családtagok": t["family_count"],
         "Házi szolgák / rabszolgák": t["servants_count"],
         "Házon belüli eloszlás": t["intra_household_dist"],
-        f"Éves nettó ({era['currency']})": f"{t['denarii_min']:,} – {t['denarii_max']:,}".replace(",", " "),
-        "Mai PPP éves (M Ft)": f"{huf_annual_min/1e6:.2f} – {huf_annual_max/1e6:.2f} M Ft",
+        f"Éves nettó ({era['currency']})": f"{fmt_num(t['denarii_min'])} – {fmt_num(t['denarii_max'])}",
+        "Mai PPP éves": f"{fmt_huf_short(huf_annual_min)} – {fmt_huf_short(huf_annual_max)}",
         "Mai PPP havi átlag (Ft)": int(huf_monthly_avg),
         "Tipikus szereplők": t["roles"],
         "Vagyoni helyzet": t["wealth_notes"],
@@ -367,11 +388,11 @@ st.markdown(era["description"])
 
 col1, col2, col3 = st.columns(3)
 subsistence_huf_monthly = (era["subsistence_annual"] * ppp_rate) / 12
-col1.metric("Becsült össznépesség", f"{era['total_population']:,} fő".replace(",", " "))
-col2.metric("Létminimum (5-6 fős család)", f"{era['subsistence_annual']} {era['currency']}/év", f"~{subsistence_huf_monthly:,.0f} Ft/hó PPP".replace(",", " "))
+col1.metric("Becsült össznépesség", f"{fmt_num(era['total_population'])} fő")
+col2.metric("Létminimum (5-6 fős család)", f"{era['subsistence_annual']} {era['currency']}/év", f"~{fmt_num(subsistence_huf_monthly)} Ft/hó PPP")
 col3.metric("Létminimum alatt / határán élők", "80%", "Alsó 8 decilis")
 
-# --- FÜLEK (TABS) A KÜLÖNBÖZŐ VIZUALIZÁCIÓKHOZ ---
+# --- FÜLEK (TABS) ---
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📐 Vagyoni olló (Lorenz & Treemap)",
     "🔺 Társadalmi piramis",
@@ -379,7 +400,6 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "🔍 Rétegek részletes elemzése",
     "📜 Bibliai szereplők"
 ])
-
 
 with tab1:
     c_left, c_right = st.columns(2)
@@ -456,10 +476,14 @@ with tab4:
     tier_row = df[df["Társadalmi sáv"] == selected_tier_name].iloc[0]
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Népességarány", f"{tier_row['Népesség (%)']}%", f"~{tier_row['Becsült létszám (fő)']:,} fő".replace(",", " "))
+    c1.metric("Népességarány", f"{tier_row['Népesség (%)']}%", f"~{fmt_num(tier_row['Becsült létszám (fő)'])} fő")
     c2.metric("Teljes háztartás mérete", tier_row["Háztartás mérete"])
     c3.metric(f"Éves háztartási nettó ({era['currency']})", tier_row[f"Éves nettó ({era['currency']})"])
-    c4.metric("Mai PPP havi háztartási átlag", f"{tier_row['Mai PPP havi átlag (Ft)']:,} Ft/hó".replace(",", " "))
+    c4.metric(
+        "Mai PPP havi háztartási átlag",
+        fmt_huf_short(tier_row['Mai PPP havi átlag (Ft)']) + "/hó",
+        f"{fmt_num(tier_row['Mai PPP havi átlag (Ft)'])} Ft/hó"
+    )
 
     st.markdown("#### 🏠 A háztartás belső szerkezete (Oikosz / Familia)")
     hc1, hc2, hc3 = st.columns(3)
@@ -472,10 +496,16 @@ with tab4:
     st.warning(f"**Vagyoni helyzet:** {tier_row['Vagyoni helyzet']}")
     st.success(f"**Megélhetési színvonal mai szemmel:** {tier_row['Életszínvonal']}")
 
+    df_display = df.copy()
+    df_display["Mai PPP havi átlag"] = df_display["Mai PPP havi átlag (Ft)"].apply(
+        lambda x: f"{fmt_num(x)} Ft ({fmt_huf_short(x)})"
+    )
+
     st.dataframe(
-        df[["Társadalmi sáv", "Népesség (%)", "Háztartás mérete", "Családfő", "Szűk családtagok", "Házi szolgák / rabszolgák", f"Éves nettó ({era['currency']})", "Mai PPP éves (M Ft)", "Mai PPP havi átlag (Ft)"]],
+        df_display[["Társadalmi sáv", "Népesség (%)", "Háztartás mérete", "Családfő", "Szűk családtagok", "Házi szolgák / rabszolgák", f"Éves nettó ({era['currency']})", "Mai PPP éves", "Mai PPP havi átlag"]],
         use_container_width=True, hide_index=True
     )
+
 with tab5:
     st.subheader("📜 Újszövetségi szereplők társadalmi és vagyoni besorolása")
     st.markdown("Az evangéliumok és az Apostolok Cselekedetei gazdasági utalásai (foglalkozás, birtokok, szolgák, adományok) alapján becsült jövedelmi és vagyoni adatok.")
@@ -484,7 +514,6 @@ with tab5:
     char_df["Mai PPP éves jövedelem (Ft)"] = char_df["denarii_year"] * ppp_rate
     char_df["Mai PPP havi jövedelem (Ft)"] = (char_df["Mai PPP éves jövedelem (Ft)"] / 12).astype(int)
 
-    # Szűrő decilis szerint
     tier_filter = st.multiselect(
         "Szűrés társadalmi sávra (hagyd üresen az összeshez):",
         options=char_df["tier"].unique().tolist(),
@@ -492,30 +521,38 @@ with tab5:
     )
     filtered_chars = char_df[char_df["tier"].isin(tier_filter)] if tier_filter else char_df
 
-    # Részletes kártya egy kiválasztott személyhez
     selected_char = st.selectbox("Válassz ki egy személyt a részletes vagyoni adatokhoz:", filtered_chars["name"])
     c_row = filtered_chars[filtered_chars["name"] == selected_char].iloc[0]
 
     cc1, cc2, cc3, cc4 = st.columns(4)
     cc1.metric("Társadalmi sáv", c_row["tier"])
-    cc2.metric("Éves jövedelem", f"{c_row['denarii_year']:,} {era['currency']}".replace(",", " "))
-    cc3.metric("Mai PPP havi bevétel", f"{c_row['Mai PPP havi jövedelem (Ft)']:,} Ft/hó".replace(",", " "))
+    cc2.metric("Éves jövedelem", f"{fmt_num(c_row['denarii_year'])} {era['currency']}")
+    cc3.metric(
+        "Mai PPP havi bevétel",
+        fmt_huf_short(c_row['Mai PPP havi jövedelem (Ft)']) + "/hó",
+        f"{fmt_num(c_row['Mai PPP havi jövedelem (Ft)'])} Ft/hó"
+    )
     cc4.metric("Saccolt nettó vagyon", c_row["wealth_denarii"])
 
     st.info(f"**Szakma / státusz:** {c_row['job']} *(Bibliai hely: {c_row['scripture']})*")
     st.warning(f"**Vagyoni összetétel:** {c_row['wealth_desc']}")
 
     st.markdown("#### Összesített táblázat")
+    char_display = filtered_chars.copy()
+    char_display[f"Éves jövedelem ({era['currency']})"] = char_display["denarii_year"].apply(fmt_num)
+    char_display["Mai PPP havi bevétel"] = char_display["Mai PPP havi jövedelem (Ft)"].apply(
+        lambda x: f"{fmt_num(x)} Ft ({fmt_huf_short(x)})"
+    )
+
     display_char_cols = [
-        "name", "tier", "job", "denarii_year",
-        "Mai PPP havi jövedelem (Ft)", "wealth_denarii", "scripture"
+        "name", "tier", "job", f"Éves jövedelem ({era['currency']})",
+        "Mai PPP havi bevétel", "wealth_denarii", "scripture"
     ]
     st.dataframe(
-        filtered_chars[display_char_cols].rename(columns={
+        char_display[display_char_cols].rename(columns={
             "name": "Szereplő",
             "tier": "Társadalmi sáv",
             "job": "Szakma / Státusz",
-            "denarii_year": f"Éves jövedelem ({era['currency']})",
             "wealth_denarii": "Saccolt nettó vagyon",
             "scripture": "Bibliai referencia"
         }),
