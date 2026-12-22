@@ -131,16 +131,28 @@ ERAS_DATA = {
                 "scripture": "1Sámuel 25,2–3; 25,18"
             },
             {
-                "name": "Nátán próféta és Ahitófel (királyi tanácsosok)",
+                "name": "Ahitófel (királyi főtanácsos – Gíló)",
                 "tier": "Top 2–10%",
-                "job": "Udvari próféta és királyi főtanácsos",
-                "household_size": "15–25 fő",
-                "household_avg": 20,
+                "job": "Királyi főtanácsos és földbirtokos arisztokrata",
+                "household_size": "20–30 fő",
+                "household_avg": 25,
                 "denarii_year": 1800,
                 "wealth_denarii": "15 000 sékel",
-                "wealth_desc": "Jeruzsálemi és vidéki (pl. gílói) birtokok, udvari járandóság, szolgák és tekintély.",
-                "scripture": "2Sámuel 7,2; 15,12; 17,23"
+                "wealth_desc": "Gílói családi birtok, szántóföldek, szolgák és jeruzsálemi udvari rezidencia.",
+                "scripture": "2Sámuel 15,12; 16,23; 17,23"
             },
+            {
+                "name": "Nátán próféta (Jeruzsálem)",
+                "tier": "6–9. decilis",
+                "job": "Udvari próféta és királyi tanácsadó",
+                "household_size": "5–8 fő",
+                "household_avg": 6,
+                "denarii_year": 140,
+                "wealth_denarii": "1 000 sékel",
+                "wealth_desc": "Szerényebb jeruzsálemi lakóház és biztos megélhetés a királyi udvar környezetében, de nagy földbirtokok és luxusvagyon nélkül.",
+                "scripture": "2Sámuel 7,2–17; 12,1–15; 1Királyok 1,22–27"
+            },
+
             {
                 "name": "Hittita Úriás (és a 'Harmincak' elit katonái)",
                 "tier": "Top 2–10%",
