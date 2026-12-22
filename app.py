@@ -197,7 +197,8 @@ with tab1:
             yaxis_title="Összjövedelemből való részesedés (%)",
             height=450
         )
-        st.plotly_chart(fig_tree, use_container_width=True, key="treemap_chart")
+              st.plotly_chart(fig_tree, use_container_width=True, key="treemap_chart")
+
 
         st.caption("Minél jobban behajlik a piros görbe a szaggatott vonal alá, annál nagyobb a szakadék a szegények és az elit között.")
 
