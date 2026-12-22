@@ -81,11 +81,12 @@ ERAS_DATA = {
                 "job": "Félnomád nagycsaládi törzsfő ('fejedelem közöttünk' – 1Móz 23,6)",
                 "household_size": "1 000 – 1 200 fő",
                 "household_avg": 1100,
-                "denarii_year": 8500,
-                "wealth_denarii": "80 000+ sékel",
-                "wealth_desc": "Több ezer juh, marha, szamár, teve, nagy mennyiségű ezüst és arany (1Móz 13,2), valamint 318 házában született fegyveres szolga és családjaik.",
-                "scripture": "1Mózes 13,2; 14,14; 23,6; 24,35"
+                "denarii_year": 25000,
+                "wealth_denarii": "250 000+ sékel",
+                "wealth_desc": "Több tízezer juh és marha, nagy mennyiségű ezüst és arany (1Móz 13,2), tevecserdák, valamint 318 házában született fegyveres szolga és családjaik. Egyetlen sírhelyért 400 sékel ezüstöt (~72 M Ft) fizetett készpénzben.",
+                "scripture": "1Mózes 13,2; 14,14; 23,6–16; 24,35"
             },
+
             {
                 "name": "Bera, Szodoma királya (és udvara)",
                 "tier": "Top 1%",
