@@ -24,7 +24,286 @@ def fmt_huf_short(val):
 
 # --- ADATBÁZIS ---
 ERAS_DATA = {
-       "Kánaán és Szodoma (Kr. e. 1900 körül – Ábrahám kora)": {
+        "Izrael Királysága (Kr. e. 1000 körül – Dávid kora)": {
+        "description": "Az egyesített izraeli monarchia társadalmi-gazdasági rétegződése (vaskor II. eleje): a törzsi rendszerből kialakuló királyi udvar, a hadsereg és a hódításokból befolyó adók korszaka.",
+        "currency": "sékel",
+        "ppp_rate": 150000,
+        "subsistence_annual": 22,
+        "total_population": 450000,
+        "map_center": {"lat": 31.85, "lon": 35.25},
+        "map_zoom": 7.4,
+        "locations": [
+            {
+                "name": "Jeruzsálem (Dávid városa)",
+                "lat": 31.7740,
+                "lon": 35.2355,
+                "tier": "Top 1% (Királyi udvar & Hadsereg vezetése)",
+                "size": 35,
+                "desc": "A jebúszitáktól elfoglalt új főváros. Itt épült fel Dávid cédrusfa palotája (tíruszi mesterekkel), itt őrizték a szövetség ládáját, és ide folytak be a meghódított népek hadisarcai."
+            },
+            {
+                "name": "Hebron (Júda)",
+                "lat": 31.5326,
+                "lon": 35.0998,
+                "tier": "Top 1–10% (Korábbi székhely & Törzsi vezetők)",
+                "size": 24,
+                "desc": "Dávid első királyi székhelye (7,5 évig), a júdabeli törzsi arisztokrácia és a papi városok egyik központja."
+            },
+            {
+                "name": "Mahanaim (Gileád / Jordánon túl)",
+                "lat": 32.1850,
+                "lon": 35.6850,
+                "tier": "Top 2–10% (Királyhű tartományi birtokosok)",
+                "size": 22,
+                "desc": "Gazdag mezőgazdasági és állattartó központ, ahol az olyan tehetős földbirtokosok, mint Barzillaj, egy egész királyi udvart és sereget el tudtak látni élelemmel (2Sám 17,27–29)."
+            },
+            {
+                "name": "Betlehem (Júda)",
+                "lat": 31.7054,
+                "lon": 35.2024,
+                "tier": "6–9. decilis (Önellátó falusi klánok)",
+                "size": 18,
+                "desc": "Dávid szülőfaluja (Isai háza). Tipikus vaskori hegyvidéki település teraszos földműveléssel, szőlővel és juhnyájakkal."
+            },
+            {
+                "name": "Lódebár (Gileád)",
+                "lat": 32.5500,
+                "lon": 35.7200,
+                "tier": "1–2. decilis & Kitaszítottak menedéke",
+                "size": 15,
+                "desc": "Félreeső település, ahol Saul nyomorék unokája, Mefibóset is meghúzódott, mielőtt Dávid a királyi asztalhoz emelte (2Sám 9,4–7)."
+            }
+        ],
+        "characters": [
+            {
+                "name": "Dávid király (és a királyi udvar)",
+                "tier": "Top 1%",
+                "job": "Izrael és Júda királya",
+                "household_size": "300–600+ fő",
+                "household_avg": 450,
+                "denarii_year": 120000,
+                "wealth_denarii": "1 500 000+ sékel",
+                "wealth_desc": "Királyi birtokok, kereskedelmi monopóliumok, a meghódított népek (Moáb, Edóm, Arám, Ammón) adói, valamint hatalmas arany-, ezüst- és rézkészlet a későbbi Templom építésére.",
+                "scripture": "2Sámuel 5,11–12; 8,1–14; 1Krónika 22,14"
+            },
+            {
+                "name": "Joáb (és a főhadvezérek – Abisai, Benája)",
+                "tier": "Top 1%",
+                "job": "Főhadvezér és a királyi testőrség (kerétiek, pelétiek) parancsnokai",
+                "household_size": "40–80 fő",
+                "household_avg": 60,
+                "denarii_year": 15000,
+                "wealth_denarii": "120 000 sékel",
+                "wealth_desc": "Jeruzsálemi előkelő házak, vidéki földbirtokok (2Sám 14,30), jelentős részesedés a háborús zsákmányból és fegyveres kíséret.",
+                "scripture": "2Sámuel 8,16–18; 14,30"
+            },
+            {
+                "name": "Cádók és Abjátár főpapok",
+                "tier": "Top 1%",
+                "job": "Főpapok (a szentély és a szövetség ládájának vezetői)",
+                "household_size": "30–50 fő",
+                "household_avg": 40,
+                "denarii_year": 10000,
+                "wealth_denarii": "80 000 sékel",
+                "wealth_desc": "Papi városok birtokai, az áldozati rendszerből és tizedekből befolyó részesedés, jeruzsálemi rezidencia.",
+                "scripture": "2Sámuel 8,17; 15,24–29"
+            },
+            {
+                "name": "Barzillaj, a gileádi (Mahanaim)",
+                "tier": "Top 2–10%",
+                "job": "Nagybirtokos nemes (Gileád tartomány)",
+                "household_size": "50–100 fő",
+                "household_avg": 75,
+                "denarii_year": 4500,
+                "wealth_denarii": "45 000 sékel",
+                "wealth_desc": "Óriási gabonaföldek, olajfaligetek és nyájak; saját raktáraiból több ezer katonát látott el ágyakkal, búzával, árpával, mézzel és sajttal.",
+                "scripture": "2Sámuel 17,27–29; 19,32"
+            },
+            {
+                "name": "Nábál és Abigail (Kármel / Maón)",
+                "tier": "Top 2–10%",
+                "job": "Nagyállattartó földbirtokos család",
+                "household_size": "40–60 fő",
+                "household_avg": 50,
+                "denarii_year": 3200,
+                "wealth_denarii": "30 000 sékel",
+                "wealth_desc": "3 000 juh és 1 000 kecske, hatalmas birtok, sok pásztor és szolgálólány (Abigail egyetlen alkalommal 200 kenyeret, 5 juhot és 200 aszalt fügét vitt ajándékba).",
+                "scripture": "1Sámuel 25,2–3; 25,18"
+            },
+            {
+                "name": "Nátán próféta és Ahitófel (királyi tanácsosok)",
+                "tier": "Top 2–10%",
+                "job": "Udvari próféta és királyi főtanácsos",
+                "household_size": "15–25 fő",
+                "household_avg": 20,
+                "denarii_year": 1800,
+                "wealth_denarii": "15 000 sékel",
+                "wealth_desc": "Jeruzsálemi és vidéki (pl. gílói) birtokok, udvari járandóság, szolgák és tekintély.",
+                "scripture": "2Sámuel 7,2; 15,12; 17,23"
+            },
+            {
+                "name": "Hittita Úriás (és a 'Harmincak' elit katonái)",
+                "tier": "Top 2–10%",
+                "job": "Elit katonatiszt (Dávid testőrségének tagja)",
+                "household_size": "6–10 fő",
+                "household_avg": 8,
+                "denarii_year": 600,
+                "wealth_denarii": "4 000 sékel",
+                "wealth_desc": "Kőház közvetlenül a jeruzsálemi királyi palota mellett (2Sám 11,2; 11,9), házi szolgák, tiszti zsold és zsákmányrészesedés.",
+                "scripture": "2Sámuel 11,2–11; 23,39"
+            },
+            {
+                "name": "Isai családja (Dávid apja – Betlehem)",
+                "tier": "6–9. decilis",
+                "job": "Önellátó falusi gazdálkodó és juhász család",
+                "household_size": "12–16 fő",
+                "household_avg": 14,
+                "denarii_year": 110,
+                "wealth_denarii": "650 sékel",
+                "wealth_desc": "Betlehemi családi ház, szántóföldek, szőlő és kisebb juhnyáj; 8 fiúgyermek és lányok népes nagycsaládja.",
+                "scripture": "1Sámuel 16,1–11; 17,12–15"
+            },
+            {
+                "name": "Sorozott izraeli gyalogos katona / kisparaszt",
+                "tier": "6–9. decilis",
+                "job": "Kisbirtokos földműves (időszakos hadkötelezettséggel)",
+                "household_size": "5–7 fő",
+                "household_avg": 6,
+                "denarii_year": 45,
+                "wealth_denarii": "220 sékel",
+                "wealth_desc": "Örökölt családi földparcella (nahalá), néhány kecske/juh, egyszerű kő- vagy vályogház.",
+                "scripture": "1Sámuel 8,11–15; 2Sámuel 20,1"
+            },
+            {
+                "name": "Napszámos arató és béres pásztor",
+                "tier": "3–5. decilis",
+                "job": "Föld nélküli idénymunkás / béres",
+                "household_size": "4–6 fő",
+                "household_avg": 5,
+                "denarii_year": 20,
+                "wealth_denarii": "25 sékel",
+                "wealth_desc": "Nincs örökölt földje; a tehetős gazdák (mint Nábál vagy Boáz) aratásán dolgozott napi élelemért és csekély ezüstbérért.",
+                "scripture": "3Mózes 19,13; 1Sámuel 25,11"
+            },
+            {
+                "name": "Mefibóset (Lódebárban, felemelése előtt)",
+                "tier": "1. decilis",
+                "job": "Munkaképtelen, mindkét lábára béna árva",
+                "household_size": "1–2 fő",
+                "household_avg": 2,
+                "denarii_year": 10,
+                "wealth_denarii": "0 sékel (felemelése előtt)",
+                "wealth_desc": "Saul házának bukása után minden birtokát elveszítette, és mások kegyelméből tengődött Lódebárban – amíg Dávid vissza nem adta neki Saul földjeit (és ezzel visszakerült a Top 2–10%-ba!).",
+                "scripture": "2Sámuel 4,4; 9,3–10"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 1% (Királyi udvar, főhadvezérek, főpapok)",
+                "short": "Top 1%",
+                "share_pct": 1.0,
+                "income_share_pct": 36.0,
+                "household_size": "30–600+ fő",
+                "head_count": "1 fő (király / fővezér / főpap)",
+                "family_count": "8–35 fő (királyi/főúri családtagok)",
+                "servants_count": "25–500+ fő (testőrök, szolgák, udvaroncok)",
+                "intra_household_dist": "A meghódított népek hadisarcai és a királyi birtokok jövedelme a királyi kincstárba és a fővezérek kezébe fut össze; az udvartartás és a testőrség (kerétiek, pelétiek) kiemelt ellátást kap, míg a hatalmas felesleg az uralkodói elitnél halmozódik fel.",
+                "denarii_min": 8000,
+                "denarii_max": 120000,
+                "denarii_avg": 25000,
+                "roles": "Dávid király és udvara, a főhadvezérek (Joáb, Abisai, Benája), a főpapok (Cádók, Abjátár) és a legfőbb királyi tanácsosok.",
+                "wealth_notes": "Jeruzsálemi cédrusfa paloták, királyi uradalmak, hadizsákmányból származó arany-, ezüst- és rézkészletek, a Templomra félretett kincstár.",
+                "living_standard": "Királyi és főúri bőség (mai PPP-n havi 100 millió – 1,5 milliárd Ft háztartási szint); a monarchia kialakulásával létrejött új csúcselit."
+            },
+            {
+                "tier": "Top 2–10% (Törzsi vezetők, nagybirtokosok, elit tisztek)",
+                "short": "Top 2–10%",
+                "share_pct": 9.0,
+                "income_share_pct": 28.0,
+                "household_size": "10–80 fő",
+                "head_count": "1 fő",
+                "family_count": "5–12 fő",
+                "servants_count": "5–65 fő (pásztorok, szolgák, fegyveresek)",
+                "intra_household_dist": "A családfő irányítja a birtokot vagy katonai egységet; a családtagok kényelmes kőházban élnek; a szolgák és pásztorok teljes ellátást kapnak.",
+                "denarii_min": 300,
+                "denarii_max": 5000,
+                "denarii_avg": 1200,
+                "roles": "Tartományi nagybirtokosok (Barzillaj, Nábál), a 'Harmincak' elit katonatisztjei (hittita Úriás), királyi írnokok, kancellárok és törzsi vének.",
+                "wealth_notes": "Több ezer fős juh- és kecskenyájak, nagy szántóföldek, olajfaligetek, városi kőházak Jeruzsálemben és a vidéki központokban.",
+                "living_standard": "Jómódú elit (mai PPP-n havi 3,7 – 62 millió Ft); képesek voltak egész katonai egységeket is ellátni saját készleteikből."
+            },
+            {
+                "tier": "6–9. decilis (Önellátó falusi nagycsaládok, kisparasztok)",
+                "short": "6–9. decilis",
+                "share_pct": 40.0,
+                "income_share_pct": 23.0,
+                "household_size": "5–12 fő",
+                "head_count": "1 fő (bét áv családfő)",
+                "family_count": "4–11 fő (többgenerációs nagycsalád)",
+                "servants_count": "0 fő",
+                "intra_household_dist": "A bibliai 'bét áv' (atyai ház) keretében több generáció él és dolgozik együtt a közös örökségföldön (nahalá); nincsenek szolgák, a megtermelt javak a nagycsalád közös megélhetését fedezik.",
+                "denarii_min": 30,
+                "denarii_max": 140,
+                "denarii_avg": 65,
+                "roles": "Önellátó izraeli földművesek és pásztorok (pl. Isai családja Betlehemben), falusi kézművesek, léviták a vidéki városokban.",
+                "wealth_notes": "Elidegeníthetetlen családi földparcella, teraszos szőlő- és olajfakert, kisebb juhnyáj, falusi kőház.",
+                "living_standard": "Stabil, önellátó vidéki megélhetés (mai PPP-n havi 375 ezer – 1,75 millió Ft nagycsaládonként); ez alkotta Izrael gazdasági és katonai gerincét."
+            },
+            {
+                "tier": "3–5. decilis (Kisparcellás gazdák, szerződéses béresek)",
+                "short": "3–5. decilis",
+                "share_pct": 30.0,
+                "income_share_pct": 9.0,
+                "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincsenek szolgák; a család minden tagja kemény fizikai munkát végez, a jövedelem szinte teljes egészében alapvető élelemre (árpa, búza, hüvelyesek) és ruházatra megy.",
+                "denarii_min": 18,
+                "denarii_max": 29,
+                "denarii_avg": 23,
+                "roles": "Kisebb hozamú hegyvidéki parcellák művelői, állandó béres pásztorok, kézműves segédek.",
+                "wealth_notes": "Kicsi vályogház, alapvető szerszámok, 1-2 kecske vagy szamár; tartalékuk minimális volt.",
+                "living_standard": "Létminimum körüli megélhetés (mai PPP-n havi 225 – 360 ezer Ft 5 főre); egy rossz termés vagy háborús pusztítás azonnal eladósodáshoz vezetett."
+            },
+            {
+                "tier": "2. decilis (Föld nélküli idénymunkások, szegény özvegyek)",
+                "short": "2. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 3.0,
+                "household_size": "2–4 fő",
+                "head_count": "1 fő",
+                "family_count": "1–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Földjét vesztett vagy csonka családok; csak aratáskor és szüretkor jutnak biztosabb keresethez.",
+                "denarii_min": 10,
+                "denarii_max": 17,
+                "denarii_avg": 13,
+                "roles": "Alkalmi napszámos aratók, elszegényedett özvegyek, jövevények (gér), akiknek nem volt örökségföldjük.",
+                "wealth_notes": "Gyakorlatilag nincs vagyonuk; az ószövetségi törvények által előírt tallózási jogból (a földek szélén hagyott termésből) egészítették ki a megélhetésüket.",
+                "living_standard": "Állandó létbizonytalanság (mai PPP-n havi 125 – 210 ezer Ft); gyakori volt az eladósodás miatti ideiglenes adósszolgaság."
+            },
+            {
+                "tier": "1. decilis – Alsó 10% (Munkaképtelen betegek, árvák, koldusok)",
+                "short": "1. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 1.0,
+                "household_size": "1–2 fő",
+                "head_count": "1 fő",
+                "family_count": "0–1 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Családi védőhálón kívül rekedt egyének, akik a közösségi szolidaritásra és az ószövetségi szegénygondozási előírásokra (harmadik évi tized) szorultak.",
+                "denarii_min": 4,
+                "denarii_max": 9,
+                "denarii_avg": 6,
+                "roles": "Munkaképtelen bénák (mint Mefibóset a felemelése előtt), vakok, magukra maradt árvák, idős, támasz nélküli özvegyek.",
+                "wealth_notes": "Nulla vagyon (egyetlen felsőruha); a közösség és a helyi szentélyek támogatásából tartották fenn magukat.",
+                "living_standard": "Puszta túlélés (mai PPP-n havi 50 – 110 ezer Ft); Dávid uralkodása idején a királyi gondoskodás (pl. Mefibóset esete) mintaként szolgált a kiszolgáltatottak védelmére."
+            }
+        ]
+    },
+   
+    "Kánaán és Szodoma (Kr. e. 1900 körül – Ábrahám kora)": {
         "description": "A középső bronzkor társadalmi-gazdasági viszonyai Kánaánban és a Jordán-síkság városállamaiban (Szodoma és Gomorra) – a félnomád nagycsaládi klán és a városi elit összehasonlítása.",
         "currency": "sékel",
         "ppp_rate": 180000,
