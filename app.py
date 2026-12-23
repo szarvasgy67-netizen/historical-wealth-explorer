@@ -2238,8 +2238,15 @@ df = pd.DataFrame(rows)
 st.title(f"🏛️ Történelmi Társadalmi Rétegződés: {selected_era_name}")
 st.markdown(era["description"])
 
+col1, col2, col3 = st.columns(3)
+subsistence_huf_monthly = (era["subsistence_annual"] * ppp_rate) / 12
+below_sub_pct = df[df["Mai PPP havi átlag (Ft)"] <= subsistence_huf_monthly * 1.15]["Népesség (%)"].sum()
+
+col1.metric("Becsült össznépesség", f"{fmt_num(era['total_population'])} fő")
+col2.metric("Létminimum (5-6 fős család)", f"{era['subsistence_annual']} {era['currency']}/év", f"~{fmt_num(subsistence_huf_monthly)} Ft/hó PPP")
+col3.metric("Létminimum alatt / határán élők", f"{below_sub_pct:.0f}%", "A népesség arányában")
+
 # --- ÖNELLÁTÁSI ÉS ÉLETMÓD-KORREKCIÓ (INTERAKTÍV) ---
-is_modern_era = any(k in selected_era_name for k in ["1930-as", "1970-es"])
 base_multiplier = 1.25 if "1970-es" in selected_era_name else (1.5 if "1930-as" in selected_era_name else 2.3)
 
 with st.expander("🌾 Önellátási és életmód-kalkulátor (Valós fogyasztási érték)", expanded=False):
@@ -2249,7 +2256,6 @@ with st.expander("🌾 Önellátási és életmód-kalkulátor (Valós fogyaszt�
     **nem jelent meg pénzforgalomban**.
     """)
     
-    # Dinamikusan számol az oldalsávon beállított tesztelt jövedelemmel!
     adjusted_test_huf = test_monthly_huf * base_multiplier
     adjusted_sub_huf = subsistence_huf_monthly * base_multiplier
     
