@@ -2238,51 +2238,32 @@ df = pd.DataFrame(rows)
 st.title(f"🏛️ Történelmi Társadalmi Rétegződés: {selected_era_name}")
 st.markdown(era["description"])
 
-col1, col2, col3 = st.columns(3)
-subsistence_huf_monthly = (era["subsistence_annual"] * ppp_rate) / 12
-
-# Dinamikus számítás: a népesség hány százaléka él a létminimum körül vagy alatt
-below_sub_pct = df[df["Mai PPP havi átlag (Ft)"] <= subsistence_huf_monthly * 1.15]["Népesség (%)"].sum()
-
-col1.metric("Becsült össznépesség", f"{fmt_num(era['total_population'])} fő")
-col2.metric(
-    "Létminimum (5-6 fős család)",
-    f"{era['subsistence_annual']} {era['currency']}/év",
-    f"~{fmt_num(subsistence_huf_monthly)} Ft/hó PPP"
-)
-col3.metric(
-    "Létminimum alatt / határán élők",
-    f"{below_sub_pct:.0f}%",
-    "A népesség arányában"
-)
-
-# --- ÖNELLÁTÁSI ÉS ÉLETMÓD-KORREKCIÓ (REJTETT FOGYASZTÁS) ---
+# --- ÖNELLÁTÁSI ÉS ÉLETMÓD-KORREKCIÓ (INTERAKTÍV) ---
 is_modern_era = any(k in selected_era_name for k in ["1930-as", "1970-es"])
-subsistence_multiplier = 1.25 if "1970-es" in selected_era_name else (1.5 if "1930-as" in selected_era_name else 2.3)
+base_multiplier = 1.25 if "1970-es" in selected_era_name else (1.5 if "1930-as" in selected_era_name else 2.3)
 
-with st.expander("🌾 Miért tűnik alacsonynak a mai PPP forintérték? (Önellátási és rezsikalkulátor)", expanded=False):
+with st.expander("🌾 Önellátási és életmód-kalkulátor (Valós fogyasztási érték)", expanded=False):
     st.markdown(f"""
-    A fenti számok **gabona- és bérparitáson (PPP)** alapulnak: azt mutatják meg, mennyi alapélelmiszert vagy napszámot ért a korabeli pénz. 
-    A preindusztriális (19. század előtti) társadalmakban azonban a háztartások fogyasztásának **60–80%-a nem jelent meg pénzforgalomban**:
-    
-    * **Saját termelésű élelmiszer:** A kenyeret, kását, zöldséget, tejet, tojást és húst a család maga termelte meg, nem boltban vette.
-    * **Nulla fix rezsi:** Nem létezett villany-, gáz-, víz-, csatorna-, szemétszállítási, telefon- vagy internetszámla; a tűzifát erdőhasználati jog alapján gyűjtötték.
-    * **Lakhatás:** A házat a család és a faluközösség építette helyi anyagokból (vályog, fa, nád), hiteltörlesztés nélkül.
+    A nyers PPP-forintösszegek **gabona- és bérparitáson** alapulnak. A korábbi századokban azonban a háztartások 
+    fogyasztásának jelentős része (saját termelésű élelmiszer, saját építésű vályogház, nulla villany-/gáz-/telefonszámla) 
+    **nem jelent meg pénzforgalomban**.
     """)
     
-    if not is_modern_era:
-        adjusted_monthly = subsistence_huf_monthly * subsistence_multiplier
-        st.info(
-            f"💡 **Életmód-korrigált vásárlóerő ebben a korszakban (~{subsistence_multiplier}× szorzó):** "
-            f"A **{fmt_num(subsistence_huf_monthly)} Ft/hó** nyers létminimum a saját termelés és a nullás rezsi miatt "
-            f"a mai magyar viszonyok között nagyjából **{fmt_num(adjusted_monthly)} Ft/hó** értékű falusi megélhetési kosárnak felelt meg."
-        )
-    else:
-        st.info(
-            f"💡 **Életmód-korrigált vásárlóerő ({selected_era_name}):** "
-            f"Ebben a korszakban már megjelent a pénzgazdaság és a rezsi, de a kiskerti/háztáji önellátás miatt "
-            f"a valós fogyasztási szint még mindig kb. **{subsistence_multiplier}×-öse** (~**{fmt_num(subsistence_huf_monthly * subsistence_multiplier)} Ft/hó**) a nyers bérparitásnak."
-        )
+    # Dinamikusan számol az oldalsávon beállított tesztelt jövedelemmel!
+    adjusted_test_huf = test_monthly_huf * base_multiplier
+    adjusted_sub_huf = subsistence_huf_monthly * base_multiplier
+    
+    c_exp1, c_exp2 = st.columns(2)
+    c_exp1.metric(
+        f"Korrigált létminimum (~{base_multiplier}×)",
+        f"{fmt_num(adjusted_sub_huf)} Ft/hó",
+        f"Nyers PPP: {fmt_num(subsistence_huf_monthly)} Ft/hó"
+    )
+    c_exp2.metric(
+        "Tesztelt jövedelmed korrigált értéke",
+        f"{fmt_num(adjusted_test_huf)} Ft/hó",
+        f"Nyers tesztösszeg: {fmt_num(test_monthly_huf)} Ft/hó"
+    )
 
 
 # --- FÜLEK (TABS) ---
