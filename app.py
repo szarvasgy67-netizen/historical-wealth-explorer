@@ -2353,14 +2353,36 @@ with tab4:
     selected_tier_name = st.selectbox("Válassz ki egy sávot:", df["Társadalmi sáv"])
     tier_row = df[df["Társadalmi sáv"] == selected_tier_name].iloc[0]
 
-    c1, c2, c3, c4 = st.columns(4)
+    # Sávfüggő önellátási szorzó meghatározása
+    tier_name_lower = tier_row["Társadalmi sáv"].lower()
+    if "1970-es" in selected_era_name:
+        tier_mult = 1.25 if "6–9" in tier_name_lower else 1.15
+    elif "1930-as" in selected_era_name:
+        tier_mult = 1.6 if any(w in tier_name_lower for w in ["paraszt", "proletár", "zsellér"]) else 1.2
+    else:
+        # Preindusztriális korszakok: a falusi rétegeknél magas (2.3x), a városi/elit rétegeknél alacsonyabb (1.2x)
+        if any(w in tier_name_lower for w in ["top 1%", "top 2–10%"]):
+            tier_mult = 1.15
+        elif any(w in tier_name_lower for w in ["jobbágy", "paraszt", "hajdú", "zsellér", "pásztor", "decilis"]):
+            tier_mult = 2.3
+        else:
+            tier_mult = 1.5
+
+    real_monthly_huf = int(tier_row['Mai PPP havi átlag (Ft)'] * tier_mult)
+
+    c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Népességarány", f"{tier_row['Népesség (%)']}%", f"~{fmt_num(tier_row['Becsült létszám (fő)'])} fő")
-    c2.metric("Teljes háztartás mérete", tier_row["Háztartás mérete"])
-    c3.metric(f"Éves háztartási nettó ({era['currency']})", tier_row[f"Éves nettó ({era['currency']})"])
+    c2.metric("Háztartás mérete", tier_row["Háztartás mérete"])
+    c3.metric(f"Éves nettó ({era['currency']})", tier_row[f"Éves nettó ({era['currency']})"])
     c4.metric(
-        "Mai PPP havi háztartási átlag",
-        fmt_huf_short(tier_row['Mai PPP havi átlag (Ft)']) + "/hó",
-        f"{fmt_num(tier_row['Mai PPP havi átlag (Ft)'])} Ft/hó"
+        "Nyers PPP / hó",
+        fmt_huf_short(tier_row['Mai PPP havi átlag (Ft)']),
+        f"{fmt_num(tier_row['Mai PPP havi átlag (Ft)'])} Ft"
+    )
+    c5.metric(
+        f"Valós fogyasztás ({tier_mult}×)",
+        fmt_huf_short(real_monthly_huf) + "/hó",
+        f"~{fmt_num(real_monthly_huf)} Ft (önellátással)"
     )
 
     st.markdown("#### 🏠 A háztartás belső szerkezete (Oikosz / Familia)")
