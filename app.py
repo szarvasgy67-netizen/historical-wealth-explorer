@@ -985,7 +985,7 @@ ERAS_DATA = {
         ]
     }
 },
-    "Mátyás király kora (1480-as évek – Reneszánsz nagyhatalom)": {
+"Mátyás király kora (1480-as évek – Reneszánsz nagyhatalom)": {
         "description": "A központosított királyi hatalom, a Fekete Sereg és a rendkívüli hadiadók (füstpénz) korszaka. A gazdaság alapja az értékálló magyar aranyforint, a sóbányászat és a Nyugat-Európába irányuló marhakivitel volt.",
         "currency": "aranyforint",
         "ppp_rate": 90000,
