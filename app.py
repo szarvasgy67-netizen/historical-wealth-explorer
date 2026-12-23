@@ -1573,7 +1573,7 @@ ERAS_DATA = {
         ]
     }
 },
-    "Hajdúszoboszló (1810-es évek – A nagytemplom építése)": {
+"Hajdúszoboszló (1810-es évek – A nagytemplom építése)": {
         "description": "A napóleoni háborúk végi gabonakonjunktúra és a polgárosodás kezdete: a város összefogásából 1812–1817 között épül fel a monumentális klasszicista református nagytemplom, miközben a hajdúbirtokok egyre inkább koncentrálódnak.",
         "currency": "ezüstforint",
         "ppp_rate": 14500,
