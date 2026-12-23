@@ -2363,8 +2363,12 @@ with tab4:
     )
 
 with tab5:
-    st.subheader("📜 Újszövetségi szereplők társadalmi és vagyoni besorolása")
-    st.markdown("Az evangéliumok és az Apostolok Cselekedetei gazdasági utalásai alapján becsült nettó jövedelmi, háztartási és vagyoni adatok.")
+    if is_biblical:
+        st.subheader("📜 Bibliai szereplők társadalmi és vagyoni besorolása")
+        st.markdown("A szentírási szövegek gazdasági utalásai alapján becsült nettó jövedelmi, háztartási és vagyoni adatok.")
+    else:
+        st.subheader("📜 Korabeli szereplők társadalmi és vagyoni besorolása")
+        st.markdown("Történelmi források, adóösszeírások és levéltári adatok alapján becsült nettó jövedelmi, háztartási és vagyoni adatok.")
 
     char_df = pd.DataFrame(era["characters"])
     char_df["Mai PPP éves jövedelem (Ft)"] = char_df["denarii_year"] * ppp_rate
@@ -2395,8 +2399,9 @@ with tab5:
         fmt_huf_short(c_row['1 főre jutó havi PPP (Ft)']) + "/fő",
         f"~{fmt_num(c_row['1 főre jutó havi PPP (Ft)'])} Ft/fő"
     )
+    source_label = "Bibliai hely" if is_biblical else "Forrás"
+    st.info(f"**Szakma / státusz:** {c_row['job']} | **Saccolt nettó vagyon:** {c_row['wealth_denarii']} *({source_label}: {c_row['scripture']})*")
 
-    st.info(f"**Szakma / státusz:** {c_row['job']} | **Saccolt nettó vagyon:** {c_row['wealth_denarii']} *(Bibliai hely: {c_row['scripture']})*")
     st.warning(f"**Vagyoni összetétel:** {c_row['wealth_desc']}")
 
     st.markdown("#### Összesített táblázat")
