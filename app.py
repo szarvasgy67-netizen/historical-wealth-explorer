@@ -1632,13 +1632,17 @@ col2.metric("Létminimum (5-6 fős család)", f"{era['subsistence_annual']} {era
 col3.metric("Létminimum alatt / határán élők", "80%", "Alsó 8 decilis")
 
 # --- FÜLEK (TABS) ---
+is_biblical = any(k in selected_era_name for k in ["Izrael", "Kánaán", "Palesztina"])
+tab5_label = "📜 Bibliai szereplők" if is_biblical else "📜 Korabeli szereplők"
+
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📐 Vagyoni olló (Lorenz & Treemap)",
     "🔺 Társadalmi piramis",
     "🗺️ Földrajzi eloszlás (Térkép)",
     "🔍 Rétegek részletes elemzése",
-    "📜 Bibliai szereplők"
+    tab5_label
 ])
+
 
 with tab1:
     c_left, c_right = st.columns(2)
