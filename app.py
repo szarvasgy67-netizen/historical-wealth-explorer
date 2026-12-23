@@ -1571,8 +1571,7 @@ ERAS_DATA = {
                 "living_standard": "A létminimum határa (mai PPP-n havi 31–62 ezer Ft), de az állattenyésztő gazdaság miatt több fehérjéhez jutottak, mint egy jobbágyfaluban."
             }
         ]
-    }
-},
+    },
 "Hajdúszoboszló (1810-es évek – A nagytemplom építése)": {
         "description": "A napóleoni háborúk végi gabonakonjunktúra és a polgárosodás kezdete: a város összefogásából 1812–1817 között épül fel a monumentális klasszicista református nagytemplom, miközben a hajdúbirtokok egyre inkább koncentrálódnak.",
         "currency": "ezüstforint",
