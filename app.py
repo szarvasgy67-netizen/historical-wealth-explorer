@@ -1572,7 +1572,7 @@ ERAS_DATA = {
             }
         ]
     }
-
+}
 
 # --- OLDALSÁV ---
 st.sidebar.header("⚙️ Korszak és Beállítások")
