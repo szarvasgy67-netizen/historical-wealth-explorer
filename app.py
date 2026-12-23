@@ -984,6 +984,595 @@ ERAS_DATA = {
             }
         ]
     }
+},
+    "Mátyás király kora (1480-as évek – Reneszánsz nagyhatalom)": {
+        "description": "A központosított királyi hatalom, a Fekete Sereg és a rendkívüli hadiadók (füstpénz) korszaka. A gazdaság alapja az értékálló magyar aranyforint, a sóbányászat és a Nyugat-Európába irányuló marhakivitel volt.",
+        "currency": "aranyforint",
+        "ppp_rate": 90000,
+        "subsistence_annual": 9,
+        "total_population": 3800000,
+        "map_center": {"lat": 47.4979, "lon": 19.0402},
+        "map_zoom": 6.0,
+        "locations": [
+            {
+                "name": "Buda és Visegrád (Királyi központ)",
+                "lat": 47.4960,
+                "lon": 19.0390,
+                "tier": "Top 1% (Királyi udvar & Bárók)",
+                "size": 32,
+                "desc": "A reneszánsz királyi palota, a Corvina-könyvtár és a leggazdagabb főpapok, bárók, valamint távolsági kereskedők székhelye."
+            },
+            {
+                "name": "Körmöcbánya és Selmecbánya (Bányavárosok)",
+                "lat": 48.7050,
+                "lon": 18.9180,
+                "tier": "Top 2–10% (Bányapolgárság)",
+                "size": 24,
+                "desc": "Európa legfontosabb arany- és ezüstbányái; itt verték az értékálló magyar aranyforintot, jómódú német-magyar bányapolgársággal."
+            },
+            {
+                "name": "Debrecen és Szeged (Mezővárosok)",
+                "lat": 47.5310,
+                "lon": 21.6270,
+                "tier": "Top 2–10% & Tőzsér parasztpolgárok",
+                "size": 26,
+                "desc": "A szürkemarha-kereskedelem központjai. Innen hajtották lábon a több tízezres gulyákat Bécs és Velence piacaira."
+            },
+            {
+                "name": "Alföldi és dunántúli jobbágyfalvak",
+                "lat": 46.9000,
+                "lon": 19.6900,
+                "tier": "3–9. decilis (Jobbágyság)",
+                "size": 30,
+                "desc": "A lakosság 85%-ának otthona; önellátó gabonatermelés és állattartás jellemezte, amelyet a füstpénz és a kilenced terhelt."
+            }
+        ],
+        "characters": [
+            {
+                "name": "Hunyadi Mátyás király (és a királyi udvar)",
+                "tier": "Top 1%",
+                "job": "Magyarország és Csehország királya (Buda)",
+                "household_size": "300–500 fő",
+                "household_avg": 400,
+                "denarii_year": 750000,
+                "wealth_denarii": "3 500 000+ aranyforint",
+                "wealth_desc": "Királyi várak, sókamarák, nemesfémbányák, a Fekete Sereg fenntartása (évi ~400–500 ezer aranyforint) és az itáliai reneszánsz pompa.",
+                "scripture": "Thuróczy-krónika / Királyi számadáskönyvek"
+            },
+            {
+                "name": "Szapolyai István nádor",
+                "tier": "Top 1%",
+                "job": "Nádorispán, szepesi örökös főispán, nagybirtokos",
+                "household_size": "60–120 fő",
+                "household_avg": 90,
+                "denarii_year": 25000,
+                "wealth_denarii": "300 000 aranyforint",
+                "wealth_desc": "Több tucat vár (pl. Szepes, Trencsén), több száz jobbágyfalu, saját bandérium és hatalmas bányajövedelmek.",
+                "scripture": "1480-as évek adóösszeírásai"
+            },
+            {
+                "name": "Haller János (budai nagykereskedő)",
+                "tier": "Top 2–10%",
+                "job": "Távolsági posztó- és fűszerkereskedő, városi tanácsos",
+                "household_size": "10–15 fő",
+                "household_avg": 12,
+                "denarii_year": 600,
+                "wealth_denarii": "5 500 aranyforint",
+                "wealth_desc": "Többszintes kőház a budai Várban, bécsi és nürnbergi kereskedelmi lerakatok, bányarészek és 4–5 házi cseléd.",
+                "scripture": "Budai jogkönyv / Kereskedelmi jegyzékek"
+            },
+            {
+                "name": "Debreceni marhatőzsér gazda",
+                "tier": "Top 2–10%",
+                "job": "Szarvasmarha-kereskedő mezővárosi polgár",
+                "household_size": "8–10 fő",
+                "household_avg": 9,
+                "denarii_year": 95,
+                "wealth_denarii": "650 aranyforint",
+                "wealth_desc": "Tágas mezővárosi porta, bérelt puszták és 80–100 szürkemarha (egy ökör ára ~2,5–3 aranyforint volt).",
+                "scripture": "Debreceni városi számadáskönyvek"
+            },
+            {
+                "name": "Fekete Sereg nehézlovas zsoldosa",
+                "tier": "6–9. decilis",
+                "job": "Hivatásos királyi zsoldos katona",
+                "household_size": "2–3 fő",
+                "household_avg": 2.5,
+                "denarii_year": 36,
+                "wealth_denarii": "55 aranyforint",
+                "wealth_desc": "Havi 3 aranyforint zsold lovanként, teljes lemezvért, két harci ló, fegyverzet és a hadizsákmányból származó ezüst.",
+                "scripture": "Királyi zsoldlisták (1480-as évek)"
+            },
+            {
+                "name": "Egész telkes dunántúli jobbágycsalád",
+                "tier": "6–9. decilis",
+                "job": "Önellátó szántóvető és szőlősgazda jobbágy",
+                "household_size": "6–7 fő",
+                "household_avg": 6.5,
+                "denarii_year": 14,
+                "wealth_denarii": "45 aranyforint",
+                "wealth_desc": "Örökíthető jobbágytelek (~30 hold szántó használata), 2–4 ökör, eke, szőlőhegyi pince; a termés kilencedét és tizedét adta le.",
+                "scripture": "1486. évi dekrétumok"
+            },
+            {
+                "name": "Házatlan borsodi zsellér családja",
+                "tier": "Alsó 20%",
+                "job": "Napszámos, szőlőkapás, aratómunkás",
+                "household_size": "4–5 fő",
+                "household_avg": 4.5,
+                "denarii_year": 5,
+                "wealth_denarii": "4 aranyforint",
+                "wealth_desc": "Nincs saját telke és igásállata; mások birtokán végzett napszámból (napi 3–4 dénár/fillér) és terményrészesedésből élt.",
+                "scripture": "Dika-összeírások (füstpénz)"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 1% (Főnemesek, főpapok, királyi udvar)",
+                "short": "Top 1%",
+                "share_pct": 1.0,
+                "income_share_pct": 38.0,
+                "household_size": "30–120+ fő",
+                "head_count": "1 fő (báró / érsek)",
+                "family_count": "5–8 fő",
+                "servants_count": "25–110+ fő (familiárisok, testőrök)",
+                "intra_household_dist": "A családfő birtokolja a várakat és uradalmakat; a familiárisok és magánhadsereg katonái kosztot, ruhát és zsoldot kapnak.",
+                "denarii_min": 2000,
+                "denarii_max": 30000,
+                "denarii_avg": 8000,
+                "roles": "Országos méltóságok, várurak, érsekek, püspökök (Szapolyai, Újlaki, Báthori, Bakócz).",
+                "wealth_notes": "Az ország termőföldjének több mint felét, váruradalmakat és bányajövedelmeket birtokoltak.",
+                "living_standard": "Fejedelmi luxus (mai PPP-n havi 15–225 millió Ft); itáliai reneszánsz építkezések, külföldi fűszerek és selymek."
+            },
+            {
+                "tier": "Top 2–10% (Középnemesség, városi patríciusok, tőzsérek)",
+                "short": "Top 2–10%",
+                "share_pct": 9.0,
+                "income_share_pct": 26.0,
+                "household_size": "7–15 fő",
+                "head_count": "1 fő",
+                "family_count": "4–6 fő",
+                "servants_count": "2–8 fő (udvarbíró, inasok, cselédek)",
+                "intra_household_dist": "A nemesi kúria vagy városi polgárház közös gazdálkodása; a céhmestereknél legények és inasok, a nemeseknél cselédek élnek.",
+                "denarii_min": 60,
+                "denarii_max": 1500,
+                "denarii_avg": 250,
+                "roles": "Birtokos megyei nemesek, szabad királyi városok polgárai, céhmesterek, gazdag marhakereskedők.",
+                "wealth_notes": "Kisebb nemesi birtokok, városi kőházak, céhes műhelyek, kereskedelmi tőke és gulyák.",
+                "living_standard": "Kényelmes, biztos megélhetés (mai PPP-n havi 450 ezer – 11 millió Ft); hús- és borfogyasztás, adómentesség vagy városi kiváltságok."
+            },
+            {
+                "tier": "6–9. decilis (Egész telkes jobbágyok, bocskoros nemesek)",
+                "short": "6–9. decilis",
+                "share_pct": 40.0,
+                "income_share_pct": 23.0,
+                "household_size": "5–7 fő",
+                "head_count": "1 fő",
+                "family_count": "4–6 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nagycsaládi munkamegosztás; a pénzforgalom kicsi, a megélhetés alapja a saját termény és az állatállomány.",
+                "denarii_min": 11,
+                "denarii_max": 45,
+                "denarii_avg": 18,
+                "roles": "Egész és féltelkes jobbágyok, egy telken gazdálkodó 'bocskoros' nemesek, falusi kovácsok, molnárok.",
+                "wealth_notes": "Örökös jobbágytelek használati joga, 2–4 igásállat (ökör, ló), ekék és szerszámok.",
+                "living_standard": "Szerény, önellátó paraszti élet (mai PPP-n havi 82–337 ezer Ft); jó termés esetén tartalékoltak, de a rendkívüli füstpénz terhelte őket."
+            },
+            {
+                "tier": "3–5. decilis (Negyedtelkes jobbágyok, házas zsellérek)",
+                "short": "3–5. decilis",
+                "share_pct": 30.0,
+                "income_share_pct": 9.0,
+                "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Minden családtag dolgozik; a felesleg nagy részét elviszi a kilenced, a tized és az évi 1 aranyforintos füstpénz.",
+                "denarii_min": 7,
+                "denarii_max": 10,
+                "denarii_avg": 8.5,
+                "roles": "Kisparcellás jobbágyok, házas zsellérek, bányamunkások, várkatonák.",
+                "wealth_notes": "Csak egy kis vályog- vagy boronaház és apró kert; nincs saját igásfogatuk.",
+                "living_standard": "Létminimum határa (mai PPP-n havi 52–75 ezer Ft); egy rossz aratás vagy aszály azonnal adósságba sodorta őket."
+            },
+            {
+                "tier": "1–2. decilis (Házatlan zsellérek, cselédek, koldusok)",
+                "short": "Alsó 20%",
+                "share_pct": 20.0,
+                "income_share_pct": 4.0,
+                "household_size": "1–4 fő",
+                "head_count": "1 fő",
+                "family_count": "0–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincs saját gazdasági tőke; napi bérért vagy koszt-kvártélyért szolgálnak mások portáján.",
+                "denarii_min": 2,
+                "denarii_max": 6,
+                "denarii_avg": 4,
+                "roles": "Házatlan zsellérek, uradalmi béresek, pásztorbojtárok, városi ispotályok szegényei.",
+                "wealth_notes": "Gyakorlatilag nulla vagyon (ruházat és néhány kéziszerszám).",
+                "living_standard": "Mélyszegénység (mai PPP-n havi 15–45 ezer Ft); egyhangú táplálkozás (kása, kenyér, káposzta) és téli éhezésveszély."
+            }
+        ]
+    },
+    "18. századi Magyarország (1780-as évek – II. József kora)": {
+        "description": "A török kiűzése utáni nagy népességrobbanás, a betelepítések és a felvilágosult abszolutizmus kora. A társadalmat Mária Terézia 1767-es úrbéri rendelete és az Európában egyedülállóan népes magyar nemesség határozza meg.",
+        "currency": "rajnai forint",
+        "ppp_rate": 13500,
+        "subsistence_annual": 50,
+        "total_population": 9500000,
+        "map_center": {"lat": 47.1625, "lon": 19.5033},
+        "map_zoom": 6.0,
+        "locations": [
+            {
+                "name": "Pozsony és Buda-Pest (Kormányzati központok)",
+                "lat": 48.1480,
+                "lon": 17.1070,
+                "tier": "Top 1–10% (Arisztokrácia & Polgárság)",
+                "size": 30,
+                "desc": "Országgyűlések, a királyi helytartótanács, arisztokrata paloták, egyetem (1777-től Budán) és polgárosodó kereskedővárosok."
+            },
+            {
+                "name": "Eszterháza / Fertőd (Főúri rezidencia)",
+                "lat": 47.6200,
+                "lon": 16.8710,
+                "tier": "Top 1% (Mágnások)",
+                "size": 26,
+                "desc": "A 'magyar Versailles', ahol Esterházy 'Fényes' Miklós herceg udvartartása és Joseph Haydn zenekara működött."
+            },
+            {
+                "name": "Bácska és Bánság (Betelepített mintafalvak)",
+                "lat": 45.7500,
+                "lon": 20.5000,
+                "tier": "6–9. decilis (Módosabb jobbágyság)",
+                "size": 28,
+                "desc": "Mária Terézia által betelepített sváb, magyar és szerb gazdák virágzó gabonatermelő vidéke."
+            },
+            {
+                "name": "Észak-magyarországi és dunántúli uradalmak",
+                "lat": 48.1000,
+                "lon": 20.3000,
+                "tier": "1–5. decilis (Aprótelkesek & Zsellérek)",
+                "size": 30,
+                "desc": "Sűrűn lakott jobbágyfalvak, ahol a gyors népességnövekedés miatt elaprózódtak a telkek és nőtt a zsellérek aránya."
+            }
+        ],
+        "characters": [
+            {
+                "name": "Esterházy 'Fényes' Miklós herceg",
+                "tier": "Top 1%",
+                "job": "Birodalmi herceg, tábornagy, nagybirtokos főúr",
+                "household_size": "150–300+ fő",
+                "household_avg": 220,
+                "denarii_year": 450000,
+                "wealth_denarii": "12 000 000+ rajnai forint",
+                "wealth_desc": "Több mint 1 millió hold birtok, 29 uradalom, eszterházai és kismartoni kastélyok, saját operaház és zenekar.",
+                "scripture": "Esterházy hercegi levéltár (1780-as évek)"
+            },
+            {
+                "name": "Birtokos megyei középnemes ('Bene possessionatus')",
+                "tier": "Top 2–10%",
+                "job": "Vármegyei alispán, 800 holdas földbirtokos",
+                "household_size": "12–16 fő",
+                "household_avg": 14,
+                "denarii_year": 3200,
+                "wealth_denarii": "45 000 rajnai forint",
+                "wealth_desc": "Klasszicista kúria, 500–800 hold majorsági föld, szőlőbirtok, 40 jobbágycsalád robotja és kilencede.",
+                "scripture": "1784–87-es első népszámlálás"
+            },
+            {
+                "name": "Pesti céhes mesterember / kereskedő",
+                "tier": "Top 2–10%",
+                "job": "Polgárjogú posztókereskedő vagy nyomdász (Pest)",
+                "household_size": "7–9 fő",
+                "household_avg": 8,
+                "denarii_year": 750,
+                "wealth_denarii": "6 500 rajnai forint",
+                "wealth_desc": "Belvárosi polgárház, üzlethelyiség vagy műhely, 2–3 segéd és inas, biztos városi megrendelések.",
+                "scripture": "Pesti városi adóösszeírások"
+            },
+            {
+                "name": "Bessenyei György (író, testőr, kisbirtokos)",
+                "tier": "6–9. decilis",
+                "job": "Magyar nemesi testőr, később birtokán élő író",
+                "household_size": "3–4 fő",
+                "household_avg": 3.5,
+                "denarii_year": 280,
+                "wealth_denarii": "3 200 rajnai forint",
+                "wealth_desc": "Szerény bihari (pusztakovácsi) nemesi birtok, könyvtár és irodalmi munkásság.",
+                "scripture": "Bessenyei levelezése / Életrajzi adatok"
+            },
+            {
+                "name": "Egész telkes úrbéres jobbágy",
+                "tier": "6–9. decilis",
+                "job": "Szántóvető jobbágy (Mária Terézia úrbére alatt)",
+                "household_size": "6–7 fő",
+                "household_avg": 6.5,
+                "denarii_year": 115,
+                "wealth_denarii": "450 rajnai forint",
+                "wealth_desc": "1 belső telek, ~24–30 hold szántó, 4 igásállat; évi 52 nap igás vagy 104 nap gyalogrobot terhelte.",
+                "scripture": "1767. évi Úrbéri Tabellák"
+            },
+            {
+                "name": "Házatlan zsellér / Vándor napszámos",
+                "tier": "Alsó 20%",
+                "job": "Mezőgazdasági idénymunkás, uradalmi béres",
+                "household_size": "4–5 fő",
+                "household_avg": 4.5,
+                "denarii_year": 32,
+                "wealth_denarii": "25 rajnai forint",
+                "wealth_desc": "Nincs saját háza, más jobbágy portáján lakik ('lakó zsellér'); napi 12–15 krajcár bérért dolgozik.",
+                "scripture": "II. József-kori összeírások"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 1% (Arisztokrácia, főpapság, nagybirtokosok)",
+                "short": "Top 1%",
+                "share_pct": 1.0,
+                "income_share_pct": 36.0,
+                "household_size": "40–200+ fő",
+                "head_count": "1 fő (herceg / gróf / főpap)",
+                "family_count": "5–8 fő",
+                "servants_count": "35–190+ fő (udvartartás, zenekar, tisztek)",
+                "intra_household_dist": "Hatalmas hitbizományi vagyonok; udvartartás, zenészek, titkárok és cselédek százai éltek a kastélyokban.",
+                "denarii_min": 10000,
+                "denarii_max": 450000,
+                "denarii_avg": 45000,
+                "roles": "Hercegek, grófok, bárók, püspökök (Esterházy, Festetics, Batthyány, Grassalkovich).",
+                "wealth_notes": "Barokk kastélyok, több tízezer holdas birtokok; a megművelt földek több mint fele az ő kezükben volt.",
+                "living_standard": "Bécsi és párizsi szintű főúri luxus (mai PPP-n havi 11–500 millió Ft), teljes adómentesség."
+            },
+            {
+                "tier": "Top 2–10% (Középnemesség, városi polgárság, értelmiség)",
+                "short": "Top 2–10%",
+                "share_pct": 9.0,
+                "income_share_pct": 25.0,
+                "household_size": "6–14 fő",
+                "head_count": "1 fő",
+                "family_count": "4–6 fő",
+                "servants_count": "1–7 fő (gazdatiszt, komorna, cselédek)",
+                "intra_household_dist": "A nemesi kúria vagy polgári műhely bevételeiből él a család, a cselédség és a fiúk taníttatása.",
+                "denarii_min": 350,
+                "denarii_max": 8000,
+                "denarii_avg": 1100,
+                "roles": "Megyei középnemesek, szabad királyi városok polgárai, ügyvédek, orvosok, mérnökök.",
+                "wealth_notes": "Klasszicista kúriák, városi polgárházak, szőlőbirtokok, kereskedelmi tőke és könyvtár.",
+                "living_standard": "Jómódú polgári / nemesi életvitel (mai PPP-n havi 390 ezer – 9 millió Ft); kultúra, utazás, biztos megélhetés."
+            },
+            {
+                "tier": "6–9. decilis (Egész/fél telkes jobbágyok, kisnemesek, iparosok)",
+                "short": "6–9. decilis",
+                "share_pct": 40.0,
+                "income_share_pct": 25.0,
+                "household_size": "5–7 fő",
+                "head_count": "1 fő",
+                "family_count": "4–6 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "A gazdaság önellátó; a felesleges gabonát és bort a helyi vásárokon értékesítik az adók kifizetésére.",
+                "denarii_min": 80,
+                "denarii_max": 300,
+                "denarii_avg": 135,
+                "roles": "Egész és féltelkes jobbágyok, adómentes 'hétszilvafás' kisnemesek, vidéki kézművesek, falusi tanítók.",
+                "wealth_notes": "Államilag védett úrbéres telek (16–40 hold), igásmarhák, szerszámok, saját vályog- vagy téglaház.",
+                "living_standard": "Stabil paraszti lét (mai PPP-n havi 90–337 ezer Ft), de erős állami (porció) és földesúri (robot, kilenced) terhekkel."
+            },
+            {
+                "tier": "3–5. decilis (Töredéktelkes jobbágyok, bányászok)",
+                "short": "3–5. decilis",
+                "share_pct": 30.0,
+                "income_share_pct": 10.0,
+                "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "A kis földterület már nem tartja el a családot, kiegészítő napszámra vagy fuvarozásra szorulnak.",
+                "denarii_min": 45,
+                "denarii_max": 75,
+                "denarii_avg": 58,
+                "roles": "Negyedtelkes jobbágyok, házas zsellérek, bányavidéki munkások, uradalmi cselédek.",
+                "wealth_notes": "Kicsi ház és konyhakert, 1-2 sertés vagy tehén, tartalékok hiánya.",
+                "living_standard": "Létminimum határa (mai PPP-n havi 50–84 ezer Ft); szűkös étrend (kenyér, kása, burgonya, kukorica)."
+            },
+            {
+                "tier": "1–2. decilis (Házatlan zsellérek, cselédek, szegények)",
+                "short": "Alsó 20%",
+                "share_pct": 20.0,
+                "income_share_pct": 4.0,
+                "household_size": "1–4 fő",
+                "head_count": "1 fő",
+                "family_count": "0–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Nincs saját gazdaság; napi 10–15 krajcáros idénymunkából vagy községi alamizsnából tartják fenn magukat.",
+                "denarii_min": 18,
+                "denarii_max": 42,
+                "denarii_avg": 28,
+                "roles": "Házatlan zsellérek, kubikosok, vándormunkások, magányos öregek, rokkant katonák.",
+                "wealth_notes": "Teljes vagyontalanság; albérletben vagy cselédlakásban éltek.",
+                "living_standard": "Létminimum alatti szegénység (mai PPP-n havi 20–47 ezer Ft); betegség vagy rossz termés esetén nyomor."
+            }
+        ]
+    },
+    "18. századi Hajdúszoboszló (Szabad hajdúváros)": {
+        "description": "Különleges társadalmi sziget a 18. századi Magyarországon: itt nem voltak földesurak és jobbágyok. A lakosság kollektív nemesi szabadsággal (Hajdúkerület autonómiája) rendelkezik, a gazdaság alapja pedig a hatalmas legelőkön folytatott extenzív szürkemarha- és juhtenyésztés.",
+        "currency": "rajnai forint",
+        "ppp_rate": 13500,
+        "subsistence_annual": 48,
+        "total_population": 7800,
+        "map_center": {"lat": 47.4485, "lon": 21.3886},
+        "map_zoom": 11.5,
+        "locations": [
+            {
+                "name": "Belsőváros és a Városháza környéke",
+                "lat": 47.4485,
+                "lon": 21.3915,
+                "tier": "Top 5% (Városi elit)",
+                "size": 28,
+                "desc": "A városi tanács, a megerősített református templom, a főhadnagy és a leggazdagabb tőzsércsaládok módos portái."
+            },
+            {
+                "name": "Hajdú-telkek övezete (Belső lakóövezet)",
+                "lat": 47.4530,
+                "lon": 21.3820,
+                "tier": "6–9. decilis (Birtokos hajdúk)",
+                "size": 30,
+                "desc": "A teljes jogú szabad hajdúpolgárok tágas udvarházai, istállói és gabonás vermei, ahonnan a külső szántókra jártak dolgozni."
+            },
+            {
+                "name": "Kézműves és zsellér utcák (Külváros)",
+                "lat": 47.4410,
+                "lon": 21.3980,
+                "tier": "3–5. decilis (Kisgazdák, iparosok)",
+                "size": 24,
+                "desc": "A városba beköltözött kézművesek (csizmadiák, szűcsök, kovácsok) műhelyei és a telek nélküli lakók ('lakók') szerényebb házai."
+            },
+            {
+                "name": "Szoboszlói puszták és legelők (Angyalháza)",
+                "lat": 47.4750,
+                "lon": 21.3150,
+                "tier": "1–5. decilis (Pásztorok & Bojtárok)",
+                "size": 26,
+                "desc": "A város hatalmas külső legelői, ahol a számadó gulyások, juhászok és bojtárok egész évben kint őrizték a több ezres nyájakat."
+            }
+        ],
+        "characters": [
+            {
+                "name": "Hajdúszoboszló város főhadnagya",
+                "tier": "Top 5% (Városi elit)",
+                "job": "Választott városvezető, nagyállattartó gazda",
+                "household_size": "10–14 fő",
+                "household_avg": 12,
+                "denarii_year": 2400,
+                "wealth_denarii": "28 000 rajnai forint",
+                "wealth_desc": "Több száz holdnyi bérelt pusztai legelő, 150–200 darabos szürkemarha-gulya, kőház a főtéren és 5 cseléd.",
+                "scripture": "Hajdúszoboszlói Városi Tanács jegyzőkönyvei"
+            },
+            {
+                "name": "Jómódú szoboszlói tőzsér gazda",
+                "tier": "Top 5% (Városi elit)",
+                "job": "Marha- és gabonakereskedő szabad hajdúpolgár",
+                "household_size": "8–11 fő",
+                "household_avg": 9.5,
+                "denarii_year": 1400,
+                "wealth_denarii": "16 000 rajnai forint",
+                "wealth_desc": "Kiterjedt legelőbérletek, ménes és gulya, a bécsi és pesti marhavásárok rendszeres szereplője.",
+                "scripture": "Hajdúkerületi adó- és vagyonösszeírások"
+            },
+            {
+                "name": "Birtokos hajdúgazda ('Telkes hajdú')",
+                "tier": "6–9. decilis (Birtokos hajdúk)",
+                "job": "Szabad gazdálkodó polgár",
+                "household_size": "6–7 fő",
+                "household_avg": 6.5,
+                "denarii_year": 240,
+                "wealth_denarii": "2 200 rajnai forint",
+                "wealth_desc": "Saját hajdútelek, 30–50 hold szántó- és közös legelőhasználat, 15–25 jószág; teljesen mentes a földesúri robottól.",
+                "scripture": "1780-as évekbeli szoboszlói telekkönyvek"
+            },
+            {
+                "name": "Szoboszlói csizmadia / szűcsmester",
+                "tier": "3–5. decilis (Kisgazdák, iparosok)",
+                "job": "Céhes kézműves mester (iparos polgár)",
+                "household_size": "5–6 fő",
+                "household_avg": 5.5,
+                "denarii_year": 110,
+                "wealth_denarii": "650 rajnai forint",
+                "wealth_desc": "Kisebb lakóház és műhely, bőrkészletek, szerszámok, 1–2 tehén a közös városi csordában.",
+                "scripture": "Hajdúszoboszlói céhiratok"
+            },
+            {
+                "name": "Pusztai számadó gulyás / juhász",
+                "tier": "3–5. decilis (Kisgazdák, iparosok)",
+                "job": "A város vagy egy gazdag tőzsér alkalmazott főpásztora",
+                "household_size": "4–5 fő",
+                "household_avg": 4.5,
+                "denarii_year": 85,
+                "wealth_denarii": "320 rajnai forint",
+                "wealth_desc": "Konvenciós fizetés (gabona, szalonna, só, készpénz) + 10–15 saját tulajdonú állat tartása a közös nyájban.",
+                "scripture": "Pásztorszerződések (konvenciók)"
+            },
+            {
+                "name": "Házatlan lakó / Bojtár ('Zsellér')",
+                "tier": "Alsó 25%",
+                "job": "Pásztorbojtár, béres, napszámos",
+                "household_size": "3–4 fő",
+                "household_avg": 3.5,
+                "denarii_year": 38,
+                "wealth_denarii": "30 rajnai forint",
+                "wealth_desc": "Nincs teljes jogú hajdúbirtoka; más gazdák házánál lakik ('lakó') vagy a pusztán szolgál évi bérért.",
+                "scripture": "Városi 'lakó'-összeírások"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 5% (Városi elit, gazdag tőzsérek, elöljárók)",
+                "short": "Top 5%",
+                "share_pct": 5.0,
+                "income_share_pct": 24.0,
+                "household_size": "8–14 fő",
+                "head_count": "1 fő (főhadnagy / tőzsér)",
+                "family_count": "4–6 fő",
+                "servants_count": "3–7 fő (bojtárok, cselédek, kocsis)",
+                "intra_household_dist": "A nagycsalád mellett több béres, kocsis és cseléd él a portán; a bevétel legelőbérletekbe fordul vissza.",
+                "denarii_min": 800,
+                "denarii_max": 3500,
+                "denarii_avg": 1500,
+                "roles": "Városi főhadnagyok, esküdtek, nagyállattartó tőzsérek, a városi legelők főbérlői.",
+                "wealth_notes": "Hatalmas gulyák, ménesek, több száz hold bérlemény. Mivel nincs főúri arisztokrácia, sokkal laposabb a Lorenz-görbe, mint országosan!",
+                "living_standard": "Kényelmes, tehetős cívis-polgári jólét (mai PPP-n havi 900 ezer – 3,9 millió Ft), nagy tekintély a Hajdúkerületben."
+            },
+            {
+                "tier": "6–9. decilis (Jómódú birtokos hajdúk – a város gerince)",
+                "short": "6–9. decilis",
+                "share_pct": 35.0,
+                "income_share_pct": 42.0,
+                "household_size": "5–7 fő",
+                "head_count": "1 fő (szabad hajdúgazda)",
+                "family_count": "4–6 fő",
+                "servants_count": "0–1 fő (kisbéres)",
+                "intra_household_dist": "Szabad családi gazdaság; nincs földesúri robot és kilenced, a megtermelt javak a családnál maradnak.",
+                "denarii_min": 150,
+                "denarii_max": 450,
+                "denarii_avg": 240,
+                "roles": "Teljes jogú szabad hajdúpolgárok, akik saját földön és a közös legelőkön gazdálkodnak.",
+                "wealth_notes": "Belső telek, szántóföldek, 10–30 szarvasmarha/ló, saját ház és gazdasági épületek.",
+                "living_standard": "Az országos jobbágyátlagnál jóval magasabb életszínvonal (mai PPP-n havi 168–506 ezer Ft); bőséges hús- és gabonafogyasztás."
+            },
+            {
+                "tier": "3–5. decilis (Kisgazdák, céhes iparosok, számadó pásztorok)",
+                "short": "3–5. decilis",
+                "share_pct": 35.0,
+                "income_share_pct": 23.0,
+                "household_size": "4–6 fő",
+                "head_count": "1 fő",
+                "family_count": "3–5 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "A kézműves műhely vagy a kisebb földterület eltartja a családot; a közös legelő használata nagy segítség.",
+                "denarii_min": 60,
+                "denarii_max": 140,
+                "denarii_avg": 95,
+                "roles": "Kisebb birtokú hajdúk, csizmadiák, szűcsök, kovácsok, számadó pásztorok.",
+                "wealth_notes": "Saját ház, kézműves műhely vagy kis földterület, néhány saját jószág.",
+                "living_standard": "Szerény, de stabil polgári-paraszti megélhetés (mai PPP-n havi 67–157 ezer Ft)."
+            },
+            {
+                "tier": "1–2. decilis (Házatlan lakók, bojtárok, cselédek)",
+                "short": "Alsó 25%",
+                "share_pct": 25.0,
+                "income_share_pct": 11.0,
+                "household_size": "2–4 fő",
+                "head_count": "1 fő",
+                "family_count": "1–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Készpénz- és természetbeni bérből (konvenció: liszt, szalonna, bocskor) élnek a gazdák szolgálatában.",
+                "denarii_min": 28,
+                "denarii_max": 55,
+                "denarii_avg": 40,
+                "roles": "Telek nélküli 'lakók', pásztorbojtárok, béresek, napszámosok, szegény özvegyek.",
+                "wealth_notes": "Nincs saját hajdújoguk vagy ingatlanuk, csak személyes tárgyaik.",
+                "living_standard": "A létminimum határa (mai PPP-n havi 31–62 ezer Ft), de az állattenyésztő gazdaság miatt több fehérjéhez jutottak, mint egy jobbágyfaluban."
+            }
+        ]
+    }
 }
 
 # --- OLDALSÁV ---
