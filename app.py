@@ -24,6 +24,274 @@ def fmt_huf_short(val):
 
 # --- ADATBÁZIS ---
 ERAS_DATA = {
+            "Ókori Egyiptom (Kr. e. 1000 körül – A XXI. dinasztia és Ámon főpapjainak kora)": {
+        "description": "A Harmadik Átmeneti Kor eleje (XXI. dinasztia, I. Pszuszennész és Mencheperré főpap kora): a birodalom kettészakadása utáni templomgazdaság, ahol Alsó-Egyiptomot a taniszi fáraók, Felső-Egyiptomot pedig a thébai Ámon-papság uralta.",
+        "currency": "réz deben",
+        "ppp_rate": 35000,
+        "subsistence_annual": 95,
+        "total_population": 3000000,
+        "map_center": {"lat": 27.50, "lon": 31.20},
+        "map_zoom": 5.3,
+        "locations": [
+            {
+                "name": "Tanisz (Dzsanet – Alsó-Egyiptom)",
+                "lat": 30.9769,
+                "lon": 31.8800,
+                "tier": "Top 1% (Fáraói udvar & Északi elit)",
+                "size": 35,
+                "desc": "A XXI. dinasztia új fővárosa a Nílus-deltában. A királyi palota és a nevezetes ezüstkoporsós királysírok helyszíne, ahová a delta kereskedelmi és mezőgazdasági adói befolytak."
+            },
+            {
+                "name": "Théba / Karnak (Uaszet – Felső-Egyiptom)",
+                "lat": 25.7188,
+                "lon": 32.6573,
+                "tier": "Top 1% (Ámon-papság & Templomgazdaság)",
+                "size": 34,
+                "desc": "Ámon-Ré főpapjainak székhelye, akik királyi címekkel és saját hadsereggel irányították Felső-Egyiptomot. A karnaki templomkomplexum az ország legnagyobb földbirtokosa volt."
+            },
+            {
+                "name": "Memphisz (Men-nofer)",
+                "lat": 29.8447,
+                "lon": 31.2508,
+                "tier": "Top 2–10% (Hivatalnokok, Ptah-papság & Kézművesek)",
+                "size": 25,
+                "desc": "Az ősi közigazgatási központ és Ptah isten papságának székhelye; fontos ipari, hajóépítő és adóbehajtó csomópont a Nílus két országrészének határán."
+            },
+            {
+                "name": "El-Hiba (Teudjoi – Határerőd)",
+                "lat": 28.7867,
+                "lon": 30.9297,
+                "tier": "Top 2–10% & 6–9. decilis (Helyőrség & Tartományi irányítás)",
+                "size": 20,
+                "desc": "A thébai főpapok által épített kulcsfontosságú erődítmény Közép-Egyiptomban, amely a Felső- és Alsó-Egyiptom közötti határt és a nílusi hajóforgalmat ellenőrizte."
+            },
+            {
+                "name": "Deir el-Medina / Nyugat-Théba",
+                "lat": 25.7283,
+                "lon": 32.6014,
+                "tier": "6–9. decilis (Kézművesek & Temetői dolgozók)",
+                "size": 18,
+                "desc": "A királysírok egykori mesterembereinek települése; a korszakban a királyi múmiák titkos rejtekhelyekre (DB320) való átszállításának és a temetői munkáknak a bázisa."
+            }
+        ],
+        "characters": [
+            {
+                "name": "I. Pszuszennész fáraó (Tanisz)",
+                "tier": "Top 1%",
+                "job": "Alsó- és Felső-Egyiptom királya (XXI. dinasztia)",
+                "household_size": "400–800+ fő",
+                "household_avg": 600,
+                "denarii_year": 500000,
+                "wealth_denarii": "6 000 000+ réz deben",
+                "wealth_desc": "A Nílus-delta királyi birtokai, a levantei és mediterrán tengeri kereskedelem vámjai, hatalmas arany- és színezüst készletek (híres tömör ezüst koporsója is erről tanúskodik).",
+                "scripture": "Taniszi királysírok leletei; Wenamon utazása (papirusz)"
+            },
+            {
+                "name": "Mencheperré (Ámon főpapja Thébában)",
+                "tier": "Top 1%",
+                "job": "Ámon-Ré főpapja és Felső-Egyiptom tényleges ura",
+                "household_size": "300–600+ fő",
+                "household_avg": 450,
+                "denarii_year": 420000,
+                "wealth_denarii": "5 000 000+ réz deben",
+                "wealth_desc": "A karnaki Ámon-templom óriási földbirtokai (Egyiptom szántóföldjeinek mintegy 20–30%-a), aranybányák bevételei, saját zsoldossereg és folyami flotta.",
+                "scripture": "Karnaki sztélék; a száműzöttek amnesztiájának felirata"
+            },
+            {
+                "name": "Neszipaherenmut (Ámon negyedik prófétája / Főhivatalnok)",
+                "tier": "Top 1%",
+                "job": "Főpapi helyettes és templomi vagyonkezelő",
+                "household_size": "50–100 fő",
+                "household_avg": 75,
+                "denarii_year": 55000,
+                "wealth_denarii": "450 000 réz deben",
+                "wealth_desc": "Thébai palotaszerű városi villa, örökletes papi javadalmak, gabonaraktárak és több tucat házi szolga.",
+                "scripture": "Thébai papi temetkezések és papirusz-nyilvántartások"
+            },
+            {
+                "name": "Wenamon (Ámon templomának megbízottja)",
+                "tier": "Top 2–10%",
+                "job": "Templomi főhivatalnok és kereskedelmi követ",
+                "household_size": "15–25 fő",
+                "household_avg": 20,
+                "denarii_year": 4800,
+                "wealth_denarii": "38 000 réz deben",
+                "wealth_desc": "Magas rangú írnoki és papi státusz, saját kíséret, arany- és ezüstkészlet (Bübloszba cédrusfáért indulva több deben aranyat és ezüstöt vitt magával).",
+                "scripture": "Wenamon jelentése (Moszkvai 120. papirusz)"
+            },
+            {
+                "name": "Piankh / Líbiai származású helyőrségparancsnok (El-Hiba)",
+                "tier": "Top 2–10%",
+                "job": "Katonai parancsnok és földbirtokos",
+                "household_size": "25–50 fő",
+                "household_avg": 35,
+                "denarii_year": 7500,
+                "wealth_denarii": "65 000 réz deben",
+                "wealth_desc": "A katonai szolgálatért adományozott adómentes földbirtokok (kleruchia előzményei), fegyverzet, harci szekér és rabszolgák.",
+                "scripture": "El-Hibai archívum és kései ramesszida levelek"
+            },
+            {
+                "name": "Butehamon (A királyi nekropolisz írnoka)",
+                "tier": "6–9. decilis",
+                "job": "Királyi írnok és a múmiák újratemetésének felügyelője",
+                "household_size": "8–14 fő",
+                "household_avg": 11,
+                "denarii_year": 480,
+                "wealth_denarii": "3 200 réz deben",
+                "wealth_desc": "Medinet Habu-i kő- és vályogház, írnoki gabonajárandóság, kisebb bérbe adott szántóparcellák és díszes fakoporsó.",
+                "scripture": "Kései ramesszida levelek (LRL); DB320 múmiacímkék"
+            },
+            {
+                "name": "Képzett kőfaragó / festőmester (Nyugat-Théba)",
+                "tier": "6–9. decilis",
+                "job": "Templomi és temetői kézműves mester",
+                "household_size": "6–9 fő",
+                "household_avg": 7,
+                "denarii_year": 220,
+                "wealth_denarii": "1 100 réz deben",
+                "wealth_desc": "Állami/templomi gabonafejadag (havi kb. 5,5 zsák árpa és búza), saját szerszámok, mellékkereset magánsírok és koporsók díszítéséből.",
+                "scripture": "Deir el-Medina-i osztrakonok és bérlisták"
+            },
+            {
+                "name": "Nílusi fellah (templomi vagy királyi földműves)",
+                "tier": "3–5. decilis",
+                "job": "Öntözéses földműves bérlő (ihuti)",
+                "household_size": "5–7 fő",
+                "household_avg": 6,
+                "denarii_year": 110,
+                "wealth_denarii": "280 réz deben",
+                "wealth_desc": "Nincs saját földtulajdona: a templom vagy a fáraó földjét műveli, a termés 50–70%-át adóként beszolgáltatja, a maradékból tartja el családját.",
+                "scripture": "Wilbour-papirusz (földmérési és adóügyi nyilvántartás)"
+            },
+            {
+                "name": "Napszámos csatornaásó / téglavető",
+                "tier": "2. decilis",
+                "job": "Idénymunkás és közmunkára kötelezett szegény",
+                "household_size": "3–5 fő",
+                "household_avg": 4,
+                "denarii_year": 60,
+                "wealth_denarii": "50 réz deben",
+                "wealth_desc": "Egyszobás vályogkunyhó, néhány cserépedény; az áradás idején kényszermunkán (gátépítés) dolgozik napi kenyér- és sörfejadagért.",
+                "scripture": "Anasztázi-papiruszok (szatirikus leírások a munkások életéről)"
+            },
+            {
+                "name": "Templomi hadifogoly szolga / koldus (Théba)",
+                "tier": "1. decilis",
+                "job": "Rabszolga vagy munkaképtelen szegény",
+                "household_size": "1–2 fő",
+                "household_avg": 2,
+                "denarii_year": 25,
+                "wealth_denarii": "0 réz deben",
+                "wealth_desc": "Saját vagyona nincs; a templomok raktáraiból kapott minimális gabonafejadagon vagy a kapuk előtt osztott alamizsnán él.",
+                "scripture": "Nagy Harris-papirusz; bölcsességi intelmek (Amenemope)"
+            }
+        ],
+        "tiers": [
+            {
+                "tier": "Top 1% (Fáraói udvar, Ámon főpapjai, hadvezérek)",
+                "short": "Top 1%",
+                "share_pct": 1.0,
+                "income_share_pct": 42.0,
+                "household_size": "50–800+ fő",
+                "head_count": "1 fő (fáraó / főpap / vezír)",
+                "family_count": "10–40 fő (királyi/főpapi családtagok)",
+                "servants_count": "40–750+ fő (írnokok, zsoldosok, házi szolgák)",
+                "intra_household_dist": "A templomi és királyi birtokok hatalmas gabona-, arany- és lenjövedelme a fáraó (Tanisz) és Ámon főpapja (Théba) raktáraiba fut össze; az udvartartás és a líbiai zsoldostisztek kiemelt ellátást kapnak.",
+                "denarii_min": 35000,
+                "denarii_max": 500000,
+                "denarii_avg": 115000,
+                "roles": "I. Pszuszennész fáraó és taniszi udvara, Mencheperré thébai főpap, vezírek, a főpapság vezetői és a líbiai zsoldossereg főparancsnokai.",
+                "wealth_notes": "Monumentális kőpaloták, az ország szántóföldjeinek jelentős részét birtokló templomgazdaságok, tömör ezüst és arany temetkezési kincsek, folyami flották.",
+                "living_standard": "Istenkirályi és főpapi pompa (mai PPP-n havi 100 millió – 1,5 milliárd Ft háztartási szint); a templomgazdaság révén még erősebb vagyoni koncentráció, mint a korabeli Izraelben."
+            },
+            {
+                "tier": "Top 2–10% (Papok, főhivatalnokok, katonatisztek)",
+                "short": "Top 2–10%",
+                "share_pct": 9.0,
+                "income_share_pct": 26.0,
+                "household_size": "12–60 fő",
+                "head_count": "1 fő",
+                "family_count": "5–12 fő",
+                "servants_count": "6–45 fő (szolgák, földműves bérlők, hajósok)",
+                "intra_household_dist": "A családfő papi javadalmakból, adómentes katonai birtokokból vagy magas állami tisztségből él; a háztartás tágas, kertes városi villában lakik.",
+                "denarii_min": 1400,
+                "denarii_max": 22000,
+                "denarii_avg": 5200,
+                "roles": "Középszintű papok, királyi írnokok, kerületi kormányzók (nomarkhészek), kereskedelmi követek (pl. Wenamon), líbiai katonatisztek.",
+                "wealth_notes": "Bérbe adott szántóföldek, szőlőskertek, jószágállomány, díszes családi sírkamrák és múmiakoporsók.",
+                "living_standard": "Kifinomult arisztokrata jólét (mai PPP-n havi 4 – 64 millió Ft); írástudásuk és hivataluk révén mentesültek a fizikai munka alól."
+            },
+            {
+                "tier": "6–9. decilis (Kézművesek, alsóbb írnokok, jobb módú bérlők)",
+                "short": "6–9. decilis",
+                "share_pct": 40.0,
+                "income_share_pct": 21.0,
+                "household_size": "5–10 fő",
+                "head_count": "1 fő",
+                "family_count": "4–9 fő",
+                "servants_count": "0–1 fő",
+                "intra_household_dist": "A család a templomtól vagy az államtól kapott havi gabonafejadagra (árpa, búza) és a kézműves mellékkeresetekre támaszkodik; a nők lenfonással és szövéssel egészítik ki a jövedelmet.",
+                "denarii_min": 135,
+                "denarii_max": 600,
+                "denarii_avg": 290,
+                "roles": "Templomi kézművesek (kőfaragók, ácsok, ötvösök), alsóbb szintű írnokok, hajósok, saját szerszámokkal rendelkező bérlőgazdák.",
+                "wealth_notes": "Többszobás vályogtéglából épült ház, réz szerszámok, egy-két szamár, néhány kecske és kisebb megtakarítás.",
+                "living_standard": "Biztos megélhetés (mai PPP-n havi 390 ezer – 1,75 millió Ft családonként); a Nílus-völgy termékenysége stabil élelmiszer-ellátást adott, amíg a fejadagok időben megérkeztek."
+            },
+            {
+                "tier": "3–5. decilis (Nílusi földművesek – fellahok)",
+                "short": "3–5. decilis",
+                "share_pct": 30.0,
+                "income_share_pct": 7.5,
+                "household_size": "4–7 fő",
+                "head_count": "1 fő",
+                "family_count": "3–6 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Az egész család a templomi vagy királyi földeken dolgozik; a termés nagy részét az adószedők elviszik, a maradék alapvető élelemre (kenyér, sör, hagyma, hüvelyesek) elég.",
+                "denarii_min": 80,
+                "denarii_max": 130,
+                "denarii_avg": 100,
+                "roles": "Nílusi parasztok (ihuti), pásztorok, halászok, madarászok a Delta-vidéken.",
+                "wealth_notes": "Egyszerű vályogtéglaház lapos tetővel, alapvető fa eke és sarló; a föld nem az övék, így vagyonuk alig volt.",
+                "living_standard": "Létminimum körüli élet (mai PPP-n havi 230 – 380 ezer Ft); az adóbehajtás szigorú volt, a nem fizetőket testi fenyítéssel sújtották."
+            },
+            {
+                "tier": "2. decilis (Napszámosok, csatornaásók, szegény özvegyek)",
+                "short": "2. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 2.5,
+                "household_size": "2–4 fő",
+                "head_count": "1 fő",
+                "family_count": "1–3 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Állandó földparcella nélküli munkások; az áradás hónapjaiban állami közmunkákból (gátépítés, kőszállítás) tartják fenn magukat.",
+                "denarii_min": 45,
+                "denarii_max": 75,
+                "denarii_avg": 60,
+                "roles": "Idénymunkás aratók, téglavetők, mosónők, csonka családok.",
+                "wealth_notes": "Minimális ingóságok (gyékény, néhány cserépedény, egy lenvászon ágyékkötő vagy ruha).",
+                "living_standard": "Folyamatos szűkölködés (mai PPP-n havi 130 – 220 ezer Ft); rossz nílusi áradás esetén azonnal éhínség fenyegette őket."
+            },
+            {
+                "tier": "1. decilis – Alsó 10% (Templomi szolgák, betegek, koldusok)",
+                "short": "1. decilis",
+                "share_pct": 10.0,
+                "income_share_pct": 1.0,
+                "household_size": "1–2 fő",
+                "head_count": "1 fő",
+                "family_count": "0–1 fő",
+                "servants_count": "0 fő",
+                "intra_household_dist": "Kiszolgáltatott egyének vagy hadifogoly rabszolgák, akik a templomok napi élelmiszerosztásától és a vallási alamizsnától függnek.",
+                "denarii_min": 18,
+                "denarii_max": 40,
+                "denarii_avg": 28,
+                "roles": "Templomi rabszolgák, megrokkant munkások, vakok, magukra maradt idősek és árvák.",
+                "wealth_notes": "Semmilyen magántulajdonuk nincs.",
+                "living_standard": "Puszta túlélés (mai PPP-n havi 50 – 115 ezer Ft); az ókori egyiptomi erkölcsi intelmek (pl. Amenemope) külön hangsúlyozták a szegények és özvegyek védelmét."
+            }
+        ]
+    },
+
         "Izrael Királysága (Kr. e. 1000 körül – Dávid kora)": {
         "description": "Az egyesített izraeli monarchia társadalmi-gazdasági rétegződése (vaskor II. eleje): a törzsi rendszerből kialakuló királyi udvar, a hadsereg és a hódításokból befolyó adók korszaka.",
         "currency": "sékel",
